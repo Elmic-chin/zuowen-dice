@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-30T14:37:42+08:00",
-  "ai_rewritten": false,
-  "provider": "fallback-rss",
-  "total_feeds_ok": 11,
+  "updated_at": "2026-12-31T07:29:36+08:00",
+  "ai_rewritten": true,
+  "provider": "gemini:gemini-3.5-flash-lite",
+  "total_feeds_ok": 10,
   "total_feeds": 12,
   "new_today": 12,
   "source_status": [
@@ -41,13 +41,13 @@
       "name": "The Economist · This Week",
       "lang": "en",
       "ok": true,
-      "fresh": 0
+      "fresh": 1
     },
     {
       "name": "The Economist · Leaders",
       "lang": "en",
       "ok": true,
-      "fresh": 0
+      "fresh": 4
     },
     {
       "name": "FT中文网",
@@ -70,8 +70,8 @@
     {
       "name": "虎嗅",
       "lang": "zh",
-      "ok": true,
-      "fresh": 4
+      "ok": false,
+      "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>"
     },
     {
       "name": "36氪",
@@ -81,6 +81,204 @@
     }
   ],
   "topics": [
+    {
+      "id": "96a1ad647023",
+      "cat": "科技AI",
+      "short": "量子加密攻防",
+      "text": "美国国家安全局发出警告，敦促企业加快升级加密技术，以应对量子计算和人工智能未来可能对互联网底层安全造成的颠覆性破解。效率与安全本就难以两全，企业在追求商业运转敏捷度的同时，究竟该如何为尚未发生却代价高昂的终极风险提前买单？",
+      "tension": "AI破解威胁 vs 密码升级成本",
+      "angles": [
+        "从技术狂飙背后的安全焦虑切入，探讨预防性投入的伦理困境。",
+        "讨论数字时代的安全外包：谁该为基础设施的长期脆弱性负责？"
+      ],
+      "source": "Financial Times",
+      "source_title": "US urges companies to accelerate efforts to upgrade encryption",
+      "url": "https://www.ft.com/content/6310144b-27b6-4157-816e-99761d277ee7?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "00f781c9d465",
+      "cat": "国际时代",
+      "short": "古巴重启迷局",
+      "text": "尽管古巴近期释放了推进私有化和经济开放的信号，但其长期积压的巨额历史债务表明，国家重建绝非一纸政策调整那么简单。历史留下的财政包袱与现实的复苏渴望激烈交织，外部资本在机遇与风险之间究竟该如何进行理性权衡？",
+      "tension": "开放求生渴望 vs 沉重历史债务",
+      "angles": [
+        "剖析政治姿态与经济规律的脱节，书写宏大叙事下的个体生存艰难。",
+        "探讨制度转型期中，资本涌入能否真正带来社会的实质性松绑。"
+      ],
+      "source": "FT Opinion",
+      "source_title": "Cuba’s ‘reopening’ trade is not for the faint of heart",
+      "url": "https://www.ft.com/content/63a2e1ad-1f5b-4ed8-b84a-5360de71f20b?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "68e3c4c47970",
+      "cat": "职场经济",
+      "short": "央企稳市契约",
+      "text": "岁末出台的经济组合拳标志着宏观调控的逻辑跃迁，将过去应对危机的临时行政干预，逐步转化为要求国有企业参与市场常态化稳定机制的制度安排。当企业的经营主体身份与宏观稳定器的政治责任深度绑定，市场活力与行政托底边界该如何划分？",
+      "tension": "企业商业独立 vs 宏观托底责任",
+      "angles": [
+        "探讨微观企业行为被赋予宏观政治任务时的效率损耗与制度成本。",
+        "分析常态化‘稳市’机制对长期投资者信心与市场定价权形成的深远影响。"
+      ],
+      "source": "FT中文网",
+      "source_title": "当央企被赋予“稳市”新契约",
+      "url": "https://www.ftchinese.com/story/99138595-84df-4b82-b554-cc23ed59dfda",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "4b01a374f3c0",
+      "cat": "古今人文",
+      "short": "杜甫与AI之脑",
+      "text": "在岁末的阅读漫游中，从杜甫饱经飘零的诗篇到奥古斯丁的忏悔，再到人工智能时代造物者们的名人传记，人类对命运的执着与困惑跨越了千年。当机器开始具备类人智慧，我们回望历史文本时，那些脆弱、痛苦与救赎的情感体验是否会变得更加珍贵？",
+      "tension": "冰冷AI算力 vs 温热人文传统",
+      "angles": [
+        "在数字浪潮与经典文本的对照中，探寻现代人精神自救的隐秘通道。",
+        "反思工具理性极度膨胀的时代，文学如何继续充当人类灵魂的锚点。"
+      ],
+      "source": "FT中文网",
+      "source_title": "从杜甫到“AI之脑”：2026年我在阅读中的漫游",
+      "url": "https://www.ftchinese.com/story/a529c99d-867b-4350-994d-d9329cbb71d5",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "2647b0b3412d",
+      "cat": "古今人文",
+      "short": "建筑极限与人",
+      "text": "宏伟壮丽的现代建筑设计固然能将城市的物理空间推向令人惊叹的高度，但真正赋予冰冷钢筋水泥以灵魂的，永远是身处其中的每一个活生生的人。当城市规划越来越迷恋地标式的宏大叙事，我们是否忽视了日常生活的烟火气与尺度感？",
+      "tension": "宏大建筑设计 vs 真实人的生活",
+      "angles": [
+        "反思现代城市规划中的精英主义傲慢与对人性尺度的漠视。",
+        "探讨空间美学与日常温情之间的张力，书写人对环境的最终诠释。"
+      ],
+      "source": "Monocle",
+      "source_title": "In fulfilling your potential, architecture can only take you so far",
+      "url": "https://monocle.com/design/architecture/in-fulfilling-your-potential-architecture-can-only-take-you-so-far/",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "cb9e9a5538ee",
+      "cat": "国际时代",
+      "short": "不跪帝国的抉择",
+      "text": "在遭遇美国军事打击之后，古巴领导人公开誓言绝不在帝国面前屈膝，展现出捍卫政权合法性的极度强硬姿态。在经济极度困顿与外部绝对强压的双重夹击下，这种姿态究竟是维护国家尊严的底气，还是将民众命运作为筹码的盲目对抗？",
+      "tension": "政权坚决抵抗 vs 经济绝境现实",
+      "angles": [
+        "剖析弱势政权在面对外部军事侵扰时，政治话语的动员机制与悲剧性。",
+        "讨论反美主义意识形态如何成为统治工具，并深刻塑造普通人的命运。"
+      ],
+      "source": "Financial Times",
+      "source_title": "Cuba’s president says he will not ‘kneel before the empire’ after US strikes",
+      "url": "https://www.ft.com/content/aa5e67e8-2f99-41c6-a0a2-dbecb10d1413?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "b836dd41d6eb",
+      "cat": "社会民生",
+      "short": "移民悲剧裂痕",
+      "text": "华裔厨师梁杰财在纽约遇害后，这起悲剧迅速在网络上被各路极端言论裹挟，演变成针对不同族群的宣泄与攻击，导致本已脆弱的社区裂痕进一步加剧。当个体的死亡被符号化为群体对立的筹码，公共舆论是在接近真相，还是在制造更多受害者？",
+      "tension": "个案复杂悲剧 vs 族群极端站队",
+      "angles": [
+        "聚焦现代媒介生态中，悲剧如何被解构为群体政治的燃料。",
+        "反思多元社会里同理心的失踪与社交算法对偏见的无底线合谋。"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "梁杰财悲剧发生后，被放大的网络对立与重现的社区裂痕",
+      "url": "https://cn.nytimes.com/usa/20261230/subway-killing-response-online-in-person/",
+      "lang": "zh",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "0a7401231bb3",
+      "cat": "国际时代",
+      "short": "技术官僚困境",
+      "text": "兼具科学背景与管理经验的高级技术官僚陈吉宁等人，本是国家推动科技强国战略的核心力量，却在持续的政治重组与党内整肃中面临巨大的不确定性。当高度专业化的治理能力与绝对的政治忠诚度产生张力，国家现代化转型的质量是否会为权力高度集中付出代价？",
+      "tension": "专业治理理性 vs 政治绝对集权",
+      "angles": [
+        "观察技术官僚阶层在宏大政治周期中的进退失据与集体心理。",
+        "探讨威权体制下，工具理性的施展空间如何受到政治安全的无情挤压。"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "习近平党内清洗给中国带来日益严重的风险",
+      "url": "https://cn.nytimes.com/opinion/20261230/china-purges-xi-jinping/",
+      "lang": "zh",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "f14b369aa2df",
+      "cat": "职场经济",
+      "short": "清洁能源普惠",
+      "text": "得益于低成本的可再生能源普及与自由市场的驱动，发展中国家长期面临的能源短缺困境正在迎来转机，摆脱了传统工业化高碳路径的依赖。当绿色转型不再是富国特权，它将如何重塑全球地缘政治与欠发达地区的经济起飞逻辑？",
+      "tension": "低成本绿色能源 vs 传统工业化路径",
+      "angles": [
+        "从技术红利溢出效应切入，书写落后地区如何实现跨越式发展。",
+        "探讨自由市场机制在解决全球性气候与贫困议题时展现的爆发力。"
+      ],
+      "source": "The Economist · Leaders",
+      "source_title": "Poor countries are no longer starved of energy",
+      "url": "https://www.economist.com/leaders/2026/12/30/poor-countries-are-no-longer-starved-of-energy",
+      "lang": "en",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "b6ff1803563f",
+      "cat": "社会民生",
+      "short": "跨省抓捕余波",
+      "text": "曾因批评鸿茅药酒而遭遇跨省抓捕的医生谭秦东离世，再次唤起公众对昔日旧案的集体记忆与对法治环境的反思。一个个体命运的悲剧因时间发酵而成为时代的切片，公众在社交平台的集体悼念究竟是在追问什么未竟的公平？",
+      "tension": "个体生命脆弱 vs 强权权力边界",
+      "angles": [
+        "剖析公共记忆在社交媒体时代的复苏方式与祛魅过程。",
+        "探讨知识分子在面对商业与权力合谋时，说真话的代价与制度反思。"
+      ],
+      "source": "BBC中文",
+      "source_title": "譚秦東去世：鴻茅藥酒舊案再引中國網民悼念與反思",
+      "url": "https://www.bbc.com/zhongwen/articles/c6y883zynr5lo/trad?at_medium=RSS&at_campaign=rss",
+      "lang": "zh",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "6941fed30312",
+      "cat": "国际时代",
+      "short": "大国外交威慑",
+      "text": "美国对古巴的军事打击引发了外界对地缘政治的多米诺骨牌效应担忧，大国单边主义的旧逻辑可能变相为其他区域强权采取类似行动提供正当性借口。当国际法约束力日渐式微，强权即真理的法则如何一步步侵蚀全球秩序的底线？",
+      "tension": "单边军事打击 vs 国际规则底线",
+      "angles": [
+        "从地缘政治的联动性切入，剖析霸权主义行径如何产生恶劣示范效应。",
+        "讨论大国在谴责对手时自身逻辑的双重标准与国际政治的现实主义。"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "特朗普打击古巴或助推北京对台湾武力威慑",
+      "url": "https://cn.nytimes.com/world/20261230/trump-cuba-taiwan-china/",
+      "lang": "zh",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
     {
       "id": "8e37960c8313",
       "cat": "国际时代",
@@ -244,6 +442,24 @@
       "lang": "zh",
       "date": "2026-12-30",
       "rewritten": false,
+      "match_verified": true
+    },
+    {
+      "id": "f57d81253c98",
+      "cat": "职场经济",
+      "short": "华强北芯片局",
+      "text": "在深圳华强北拥挤的小摊位上，普通创业者正靠着销售高端美国芯片追逐个人致富的梦想，而在大洋彼岸的批评者眼中，这里却是全球敏感技术管控失控的温床。微观个体的生存韧性与宏观大国的科技安全壁垒，在这些电子元件间发生了激烈碰撞。",
+      "tension": "个体草根创业 vs 大国科技封锁",
+      "angles": [
+        "深入市井微观经济，观察全球化毛细血管如何对抗地缘政治高墙。",
+        "探讨普通人的生存智慧如何在合规与越界之间寻找不可思议的平衡。"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "在深圳华强北，一个中国梦和一个美国难题",
+      "url": "https://cn.nytimes.com/china/20261229/china-russia-shenzhen-chips/",
+      "lang": "zh",
+      "date": "2026-12-29",
+      "rewritten": true,
       "match_verified": true
     },
     {
