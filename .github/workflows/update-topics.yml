@@ -1,0 +1,52 @@
+name: Update Writing Topics
+
+on:
+  schedule:
+    # 每天 UTC 23:00 运行，对应北京时间 / 新加坡时间次日早上 07:00
+    - cron: '0 23 * * *'
+  workflow_dispatch: # 允许在 GitHub Actions 页面手动点按钮立即跑一次
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-topics
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Fetch RSS & rewrite essay prompts
+        env:
+          # 二选一配在仓库 Settings -> Secrets and variables -> Actions 即可
+          # 默认优先使用 Gemini API（推荐模型 gemini-3.5-flash-lite，免费额度可用）
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          # 如改用 DeepSeek / OpenAI / 其他兼容接口，可填写下面三项
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || '' }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER || '' }}
+        run: python scripts/fetch_topics.py
+
+      - name: Commit updated topics.json
+        run: |
+          if git diff --quiet topics.json; then
+            echo "No changes in topics.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add topics.json
+          git commit -m "chore: update daily topics ($(date -u '+%Y-%m-%d'))"
+          git push
