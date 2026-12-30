@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>作文骰 · 每日写作抽题机</title>
+  <meta name="description" content="像学校出作文题一样随机摇出题材、体裁、视角与写作限制，支持每日中外混采鲜题与离线提笔。" />
+  <meta name="theme-color" content="#FBFAF6" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="作文骰" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2429'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%23FBFAF6'/%3E%3Ccircle cx='42' cy='22' r='6' fill='%23B23A2E'/%3E%3Ccircle cx='22' cy='42' r='6' fill='%23B23A2E'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23FBFAF6'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #EEF1F3;
+      --paper: #FBFAF6;
+      --surface: #FFFFFF;
+      --subtle: #F2EFE8;
+      --ink: #1F2429;
+      --ink-soft: #4A525A;
+      --muted: #767E87;
+      --line: #DCD7CC;
+      --line-strong: #2C333A;
+      --accent: #B23A2E;       /* 命题印章红 */
+      --accent-soft: rgba(178, 58, 46, 0.09);
+      --slate: #2D4E63;        /* 钢蓝辅助色 */
+      --slate-soft: rgba(45, 78, 99, 0.09);
+      --ochre: #B57F2A;        /* 锁定金 */
+      --ochre-soft: rgba(181, 127, 42, 0.13);
+      --serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow: 0 6px 24px rgba(31, 36, 41, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #17191C;
+      --paper: #202327;
+      --surface: #262A2F;
+      --subtle: #2E3339;
+      --ink: #ECE8DF;
+      --ink-soft: #C1BCB2;
+      --muted: #8C8880;
+      --line: #393F46;
+      --line-strong: #8B939B;
+      --accent: #D15E52;
+      --accent-soft: rgba(209, 94, 82, 0.15);
+      --slate: #79A1BC;
+      --slate-soft: rgba(121, 161, 188, 0.14);
+      --ochre: #D6A14A;
+      --ochre-soft: rgba(214, 161, 74, 0.16);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    body {
+      padding-bottom: 76px;
+    }
+
+    /* 小程序感居中容器 */
+    .shell {
+      max-width: 780px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 820px) {
+      body { padding: 24px 20px 44px; }
+      .shell {
+        min-height: calc(100vh - 68px);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+    }
+
+    /* 顶栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dice-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      grid-template-columns: repeat(2, 5px);
+      grid-template-rows: repeat(2, 5px);
+      gap: 4px;
+      place-content: center;
+      flex-shrink: 0;
+    }
+    .dice-badge i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      display: block;
+    }
+    .dice-badge i.r { background: var(--accent); }
+
+    .brand h1 {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      background: var(--subtle);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--slate); }
+
+    /* 桌面端 tab 切换 */
+    .tab-bar {
+      display: flex;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--line);
+      padding: 6px 12px;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 819px) {
+      .tab-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        border-bottom: none;
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      }
+      .tab-btn.active {
+        background: var(--slate-soft);
+        color: var(--slate);
+        box-shadow: none;
+      }
+    }
+
+    .view {
+      display: none;
+      padding: 18px 16px 28px;
+      flex: 1;
+    }
+    .view.active { display: block; }
+    @media (min-width: 600px) {
+      .view { padding: 22px 24px 32px; }
+    }
+
+    /* 分类胶囊条 */
+    .cat-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0;
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    /* 贴入今日时事快捷栏 */
+    .news-bar {
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .news-bar input {
+      flex: 1;
+      min-width: 190px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      outline: none;
+      padding: 4px 2px;
+    }
+    .news-bar input::placeholder { color: var(--muted); }
+    .btn-use-news {
+      appearance: none;
+      background: var(--slate);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 四颗骰子卡片 */
+    .dice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .dice-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .die-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      position: relative;
+      user-select: none;
+    }
+    .die-card:hover { border-color: var(--slate); }
+    .die-card.locked {
+      border-color: var(--ochre);
+      background: var(--ochre-soft);
+    }
+    .die-card.rolling {
+      animation: tumble 0.24s ease-in-out infinite;
+    }
+    @keyframes tumble {
+      0%   { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-4px) rotate(-1.6deg); }
+      50%  { transform: translateY(1px) rotate(1.4deg); }
+      75%  { transform: translateY(-2px) rotate(-0.8deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    .die-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .die-lock-tag {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--subtle);
+      color: var(--muted);
+    }
+    .die-card.locked .die-lock-tag {
+      background: var(--ochre);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .die-val {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .die-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* 主操作按钮区 */
+    .roll-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    .btn-roll {
+      flex: 1;
+      appearance: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(178, 58, 46, 0.24);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn-roll:active { transform: scale(0.985); }
+    .btn-secondary {
+      appearance: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { border-color: var(--slate); }
+
+    /* 作文命题单 */
+    .exam-sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      border-radius: 10px;
+      padding: 18px 18px 16px;
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      .exam-sheet { padding: 22px 24px 20px; }
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+      margin-bottom: 14px;
+    }
+    .sheet-no {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .sheet-stamp {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+    }
+
+    .prompt-material {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .prompt-meta-box {
+      background: var(--subtle);
+      border-left: 3px solid var(--slate);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .prompt-meta-box strong { color: var(--ink); }
+
+    .length-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .length-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .len-pill {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .len-pill.active {
+      background: var(--slate-soft);
+      border-color: var(--slate);
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .btn-write {
+      appearance: none;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      border-radius: 7px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      appearance: none;
+      background: transparent;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* 提笔区 */
+    .write-prompt-pin {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .write-prompt-pin .meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-family: var(--mono);
+    }
+
+    .timer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .timer-clock {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .timer-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .write-title {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 12px 14px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      outline: none;
+    }
+    .write-area {
+      width: 100%;
+      min-height: 320px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 0 0 8px 8px;
+      padding: 14px;
+      font-family: var(--serif);
+      font-size: 15.5px;
+      line-height: 1.92;
+      resize: vertical;
+      outline: none;
+    }
+    .write-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 题库与记录 */
+    .bank-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .bank-card h3 {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .add-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .add-form input {
+      flex: 1;
+      min-width: 180px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .list-item {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .list-item-body {
+      flex: 1;
+      cursor: pointer;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--slate-soft);
+      color: var(--slate);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .tag.news {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .del-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1.2;
+    }
+    .del-btn:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(10px);
+      background: #1F2429;
+      color: #FBFAF6;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    @media (min-width: 820px) {
+      .toast { bottom: 26px; }
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* 动态鲜题状态与来源栏 */
+    .sync-pill {
+      appearance: none;
+      background: var(--slate-soft);
+      color: var(--slate);
+      border: 1px solid rgba(45, 78, 99, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: var(--mono);
+    }
+    .sync-pill.offline {
+      background: var(--subtle);
+      color: var(--muted);
+      border-color: var(--line);
+    }
+    .sync-pill:hover { border-color: var(--slate); }
+
+    .source-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      background: var(--slate-soft);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin-bottom: 13px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .source-bar.show { display: flex; }
+    .source-name {
+      display: inline-block;
+      background: var(--slate);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-right: 6px;
+      letter-spacing: 0.02em;
+    }
+    .source-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .source-link:hover { text-decoration: underline; }
+
+    .tension-badge {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ochre);
+      background: var(--ochre-soft);
+      border: 1px solid rgba(181, 127, 42, 0.35);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .tension-badge.show { display: inline-block; }
+
+    details.angle-hints {
+      display: none;
+      margin-bottom: 13px;
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+    details.angle-hints.show { display: block; }
+    details.angle-hints summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      list-style: none;
+    }
+    details.angle-hints summary::-webkit-details-marker { display: none; }
+    details.angle-hints ul {
+      margin: 7px 0 2px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.55;
+    }
+
+    .feed-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .feed-chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+    .feed-chip.ok {
+      background: var(--slate-soft);
+      border-color: rgba(45, 78, 99, 0.3);
+      color: var(--slate);
+    }
+    .feed-chip.fail {
+      background: var(--accent-soft);
+      border-color: rgba(178, 58, 46, 0.3);
+      color: var(--accent);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="dice-badge" aria-hidden="true">
+          <i></i><i class="r"></i><i class="r"></i><i></i>
+        </div>
+        <div>
+          <h1>作文骰</h1>
+          <p>随机出题 · 多体裁写作练习</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="sync-pill offline" id="syncPill" title="点击刷新 topics.json 动态题库">内置题库</button>
+        <button type="button" class="icon-btn" id="themeBtn">夜读</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="roll">摇题</button>
+      <button type="button" class="tab-btn" data-tab="write">提笔</button>
+      <button type="button" class="tab-btn" data-tab="bank">题库与记录</button>
+    </nav>
+
+    <!-- 视图 1：摇题 -->
+    <main class="view active" id="view-roll">
+      <div class="cat-strip" id="catStrip"></div>
+
+      <div class="news-bar">
+        <input type="text" id="newsInput" maxlength="100" placeholder="看到一条热搜或新闻？贴一句话进来，立刻拿它摇成作文题" />
+        <button type="button" class="btn-use-news" id="useNewsBtn">拿这条摇题</button>
+      </div>
+
+      <div class="dice-grid">
+        <div class="die-card" id="die-topic" data-lock="topic" title="点击锁定或解锁">
+          <div class="die-head"><span>骰 1 · 题材</span><span class="die-lock-tag" id="lock-topic">点锁</span></div>
+          <div class="die-val" id="val-topic">—</div>
+          <div class="die-sub" id="sub-topic"></div>
+        </div>
+        <div class="die-card" id="die-genre" data-lock="genre" title="点击锁定或解锁">
+          <div class="die-head"><span>骰 2 · 体裁</span><span class="die-lock-tag" id="lock-genre">点锁</span></div>
+          <div class="die-val" id="val-genre">—</div>
+          <div class="die-sub" id="sub-genre"></div>
+        </div>
+        <div class="die-card" id="die-angle" data-lock="angle" title="点击锁定或解锁">
+          <div class="die-head"><span>骰 3 · 视角</span><span class="die-lock-tag" id="lock-angle">点锁</span></div>
+          <div class="die-val" id="val-angle">—</div>
+          <div class="die-sub" id="sub-angle"></div>
+        </div>
+        <div class="die-card" id="die-rule" data-lock="rule" title="点击锁定或解锁">
+          <div class="die-head"><span>骰 4 · 限制</span><span class="die-lock-tag" id="lock-rule">点锁</span></div>
+          <div class="die-val" id="val-rule">—</div>
+          <div class="die-sub" id="sub-rule"></div>
+        </div>
+      </div>
+
+      <div class="roll-row">
+        <button type="button" class="btn-roll" id="rollBtn">🎲 摇一摇出新题</button>
+        <button type="button" class="btn-secondary" id="unlockAllBtn">全部解锁</button>
+      </div>
+
+      <article class="exam-sheet">
+        <div class="sheet-top">
+          <span class="sheet-no" id="sheetNo">NO. 001</span>
+          <span class="sheet-stamp">命题单</span>
+        </div>
+
+        <div class="source-bar" id="sourceBar">
+          <div style="min-width:0;flex:1;">
+            <span class="source-name" id="sourceName"></span>
+            <span id="sourceTitleText"></span>
+          </div>
+          <a class="source-link" id="sourceLink" href="" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+
+        <div class="tension-badge" id="tensionBadge"></div>
+
+        <p class="prompt-material" id="promptMaterial"></p>
+
+        <details class="angle-hints" id="angleHints">
+          <summary>▸ 切入思路参考（卡壳再展开）</summary>
+          <ul id="angleHintsList"></ul>
+        </details>
+
+        <div class="prompt-meta-box">
+          <div><strong>写作任务：</strong><span id="taskText"></span></div>
+          <div><strong>体裁要点：</strong><span id="genreTip"></span></div>
+          <div><strong>硬性要求：</strong><span id="ruleText"></span></div>
+        </div>
+
+        <div class="length-row" id="lengthRow">
+          <span class="length-label">篇幅/限时：</span>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="btn-write" id="goWriteBtn">就写这题 →</button>
+          <button type="button" class="btn-ghost" id="copyPromptBtn">复制命题单</button>
+          <button type="button" class="btn-ghost" id="saveFavBtn">收藏本题</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- 视图 2：提笔 -->
+    <section class="view" id="view-write">
+      <div class="write-prompt-pin" id="writePin">
+        <div class="meta" id="writePinMeta">尚未锁定题目</div>
+        <div id="writePinBody">请先在「摇题」页摇出一道题目，或直接在此自由练笔。</div>
+      </div>
+
+      <div class="timer-strip">
+        <div class="timer-clock" id="timerClock">45:00</div>
+        <div class="timer-btns">
+          <button type="button" class="btn-ghost" id="timerToggleBtn">开始计时</button>
+          <button type="button" class="btn-ghost" id="timerResetBtn">重置</button>
+        </div>
+      </div>
+
+      <input type="text" class="write-title" id="draftTitle" placeholder="给这篇习作起个标题……" />
+      <textarea class="write-area" id="draftBody" placeholder="直接动笔吧。草稿会自动保存在当前浏览器里。"></textarea>
+
+      <div class="write-foot">
+        <span id="draftStats">0 字</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" id="copyDraftBtn">复制全文</button>
+          <button type="button" class="btn-ghost" id="exportDraftBtn">导出 .md</button>
+          <button type="button" class="btn-write" id="finishDraftBtn">完成并归档</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：题库与记录 -->
+    <section class="view" id="view-bank">
+      <div class="bank-card">
+        <h3>
+          <span>中外混采动态源</span>
+          <button type="button" class="btn-ghost" id="refreshTopicsBtn" style="padding:4px 10px;font-size:12px;">刷新鲜题</button>
+        </h3>
+        <div id="feedMetaText" style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;">尚未拉取到 topics.json（本地直接双击打开时自动使用内置 40 题）。部署到 GitHub Pages 并运行 Action 后会自动出现每日鲜题。</div>
+        <div class="feed-grid" id="feedStatusGrid"></div>
+      </div>
+      <div class="bank-card">
+        <h3><span>我添加的时事素材</span><span id="customCount" style="font-size:12px;color:var(--muted);font-weight:400;">0 条</span></h3>
+        <div class="add-form">
+          <input type="text" id="bankInput" maxlength="100" placeholder="输入新闻事件、社会争议或想写的题材……" />
+          <button type="button" class="btn-use-news" id="bankAddBtn">加入题库</button>
+        </div>
+        <ul class="list" id="customList"></ul>
+      </div>
+
+      <div class="bank-card">
+        <h3><span>收藏的命题单</span><span id="favCount" style="font-size:12px;color:var(--muted);font-weight:400;">0 题</span></h3>
+        <ul class="list" id="favList"></ul>
+      </div>
+
+      <div class="bank-card">
+        <h3><span>已完成练习</span><span id="doneCount" style="font-size:12px;color:var(--muted);font-weight:400;">0 篇</span></h3>
+        <ul class="list" id="doneList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const CATEGORIES = ['全部', '今日鲜题', '中外混采', '科技AI', '社会民生', '职场经济', '国际时代', '古今人文', '我的时事'];
+
+      const BUILTIN_TOPICS = [
+        // 科技AI
+        { cat: '科技AI', short: 'AI 代写与手写温度', text: 'AI 生成文章、邮件甚至祝福语越来越顺手，几乎零成本。当文字都能批量代工时，人类亲手写的字还有什么不可替代？' },
+        { cat: '科技AI', short: '算法推荐与信息茧房', text: '推荐算法总能把你爱看的内容源源不断送到眼前。效率高了，却越来越难偶然撞见陌生观点——这是一种体贴，还是一种温和的圈禁？' },
+        { cat: '科技AI', short: '无人驾驶的事故责任', text: '无人驾驶汽车在极端路况下发生事故或面临避险取舍时，责任该算在算法开发者、车企、保险公司还是车内乘客头上？' },
+        { cat: '科技AI', short: '扫码门槛与老年人', text: '扫码点单、线上挂号、电子政务让年轻人省了不少事，却让一部分不熟屏幕的老人停在门外。技术提速的步子，该按谁的脚来定？' },
+        { cat: '科技AI', short: '向 AI 倾诉心事', text: '越来越多人习惯和 AI 聊天倾诉，觉得它永远秒回、有耐心、不评判。这种“不会受伤的关系”，究竟是情绪解药还是止痛片？' },
+        { cat: '科技AI', short: '智能家居与隐私让渡', text: '语音助手和摄像头进驻客厅与门厅，换来的是随叫随到的便利，让渡的是原本封闭的私密边界。你会把哪一条底线锁在门外？' },
+        { cat: '科技AI', short: '被算法调度的城市', text: '外卖送达时间、网约车绕路、仓库拣货步数都由后台算法精密倒计时。城市运转得更快了，但系统究竟算漏了什么？' },
+        { cat: '科技AI', short: '数字复活与告别', text: '声音与影像合成技术已经能模拟逝去亲人的口吻和表情。如果人可以被永久“留在手机里”，我们是在保存思念，还是拒绝告别？' },
+
+        // 社会民生
+        { cat: '社会民生', short: '预制菜与知情权', text: '餐饮店是否使用预制菜屡屡引发争议。很多顾客真正在意的，或许不只是味道好坏，而是点菜时知不知道盘子里端上来的是什么。' },
+        { cat: '社会民生', short: '网红机位式旅行', text: '出门前先刷攻略、照着样片去同一个机位拍照打卡。还没出发就已经知道照片长什么样，这样的旅行还算真正抵达过吗？' },
+        { cat: '社会民生', short: '实名预约与随兴逛街', text: '博物馆、热门公园和不少场馆推行实名预约制，秩序好了、拥挤少了，但“临时起意走进去看看”的自由也悄然退场了。' },
+        { cat: '社会民生', short: '老街改造与烟火气', text: '城市更新把斑驳老街修成了整洁统一的新商圈，可街角修鞋摊、早点铺的招呼声却不见了。城市体面和市井烟火，非得二选一吗？' },
+        { cat: '社会民生', short: '情绪价值明码标价', text: '陪伴聊天、倾听吐槽、定制鼓励都可以按小时购买。“情绪价值”变成一门生意之后，人是在修复孤独，还是更习惯付费回避？' },
+        { cat: '社会民生', short: '延迟退休与人生节奏', text: '退休年龄延后、就业周期拉长，普通人该如何重新安排自己三十岁、五十岁和六十岁以后的生活预期？' },
+        { cat: '社会民生', short: '陌生邻居与业主群', text: '同住一栋楼的邻居在电梯里几年不说话，却会在几百人的业主群里为一个停车位争得面红耳赤。现代社区到底少了什么？' },
+        { cat: '社会民生', short: '极端天气里的普通人', text: '一场突如其来的暴雨、停电或滞留，常在短短几个小时里把平时藏在体面底下的脆弱和互助一起照了出来。' },
+
+        // 职场经济
+        { cat: '职场经济', short: '35 岁门槛与经验', text: '不少招聘信息里藏着隐形的年龄划线。经验丰富究竟是职场里的护城河，还是在一些岗位眼中“太贵又不好管”的包袱？' },
+        { cat: '职场经济', short: '下班后的“离线权”', text: '即时通讯软件让工作随时钻进晚餐和周末。下班后不秒回工作群，是缺乏责任心，还是应当被保护的生活边界？' },
+        { cat: '职场经济', short: '溢价品牌与极致平替', text: '同一种日常用品，有人愿意为品牌设计多付几倍价钱，有人只买白牌平替。大家省下或花出去的那笔差价，买到的究竟是什么？' },
+        { cat: '职场经济', short: '新手的入门阶梯', text: '当基础写稿、作图、整理资料这类初级工作越来越容易被工具接管，刚步入社会的新人还能从哪里一点点攒出真本事？' },
+        { cat: '职场经济', short: '开小店与副业焦虑', text: '不少人想靠摆摊、开小店或做副业打破职场天花板，但真正先算清租金、损耗和时间成本的人，往往比冲动入场的人少。' },
+        { cat: '职场经济', short: '付费买课的踏实感', text: '收藏夹塞满干货、购物车买满课程，下单那一刻涌上来的满足感，常常让人误以为自己已经学会了。' },
+        { cat: '职场经济', short: '求稳风潮与怕输', text: '当考证、求稳、进大机构变成许多年轻人的共同选择，这是更清醒的风险评估，还是整个环境变得越来越容不下试错？' },
+        { cat: '职场经济', short: '大促规则与时间成本', text: '凑单满减、预售定金、直播秒杀越来越像一道计算题。折腾到半夜省下了几十块钱，却搭进去了大半个晚上的注意力。' },
+
+        // 国际时代
+        { cat: '国际时代', short: '关税高墙与日常物价', text: '贸易摩擦与关税壁垒升温时，原本习以为常的跨国分工和便宜商品可能变得昂贵脆弱。一场远方的政策调整，怎样落到普通人的购物袋里？' },
+        { cat: '国际时代', short: '环保转型与电价账本', text: '能源转型一边追求更低的碳排放，一边面对普通家庭对电价和取暖费的敏感。理想与生计撞车时，这道题该怎么算？' },
+        { cat: '国际时代', short: '人口流动与本地焦虑', text: '跨国或跨城的人口流动带来劳动力与新鲜视角，也常引发本地人对公共资源、房价和生活习惯变化的担忧。' },
+        { cat: '国际时代', short: '商业航天与地面难题', text: '可回收火箭和卫星组网把太空变成了热门生意。当人类把越来越多的预算投向头顶的星辰，脚下的难题该排第几？' },
+        { cat: '国际时代', short: '体育竞赛里的输赢', text: '归化选手、裁判争议、社交媒体上的“饭圈化”声浪，正在悄悄改写普通观众理解公平、荣誉和失败的方式。' },
+        { cat: '国际时代', short: '即时消息与立场撕裂', text: '同一场国际新闻在几秒内传遍全世界，信息前所未有地透明，但不同语言和立场里的人，反而越吵越难听进去彼此的话。' },
+        { cat: '国际时代', short: '小国在夹缝里的活法', text: '在强者林立的棋局里，体量不大的国家想要体面活下去，靠的往往不是嗓门多大，而是什么时候表态、什么时候留一手。' },
+
+        // 古今人文
+        { cat: '古今人文', short: '古人误入现代地铁', text: '假设一位古代的驿卒、书生或县令突然走进今天的早高峰地铁站与写字楼，最先击中他的是什么？最让他困惑的又是什么？' },
+        { cat: '古今人文', short: '小误判如何改写历史', text: '历史书上看似宏大的转折，拆到现场有时只是一封寄迟的信、一句传歪的话，或者某个人当时拉不下的一张脸。' },
+        { cat: '古今人文', short: '一件被淘汰的旧物件', text: '老式挂钟、磁带随身听、厚厚的纸质字典或IC电话卡——选一件退出日常的旧物，写它曾经怎样管束过一代人的时间。' },
+        { cat: '古今人文', short: '消失中的方言词', text: '方言里很多传神的动词和叹词，翻成普通话瞬间少了一半神韵。当一代年轻人不再讲家乡话，悄悄消失的只是口音吗？' },
+        { cat: '古今人文', short: '两种讲苦难的方式', text: '同样面对低谷，有人把日子讲成跌宕起伏的逆袭大片，有人只轻描淡写地说“那晚的面汤特别热”。你更信哪一种？' },
+        { cat: '古今人文', short: '经典人物发朋友圈', text: '如果一位你熟悉的古人或文学名著角色突然有了今天的社交媒体账号，他会发什么日常，又最容易被评论区怎么误读？' },
+        { cat: '古今人文', short: '翻页声与下滑屏', text: '纸质书一页页翻过去，进度是用手指捏出来的；屏幕一直往下滑，却仿佛没有尽头。这两种动作怎样改变了我们的阅读耐心？' },
+        { cat: '古今人文', short: '照料不会催你的生命', text: '城市里越来越多人认真养宠物、打理阳台植物。在人人催促效率的环境里，照料一个慢吞吞的小生命满足了什么？' },
+        { cat: '古今人文', short: '推翻五年前的自己', text: '回想五年前你曾经深信不疑的一个想法或判断，后来究竟是哪一件不起眼的小事，让你悄悄改了主意？' }
+      ];
+
+      const GENRES = [
+        { name: '议论文', short: '立论 · 论证', tip: '开门见山抛核心判断，用 2–3 层推进或正反对照支撑，别只堆例子不分析。' },
+        { name: '记叙文', short: '细节 · 转折', tip: '别把故事写成流水账，围绕一个核心场景把人物动作、停顿和变化写实。' },
+        { name: '杂文锐评', short: '冷幽默 · 切口', tip: '以小见大、少喊口号，用平静的语气拆穿荒诞处，比直接骂街更有劲。' },
+        { name: '书信 / 公开信', short: '对象 · 语气', tip: '先想清楚收信人是谁、你们的关系如何，让每一段话都像真的说给那个人听。' },
+        { name: '演讲稿', short: '节奏 · 听感', tip: '写给耳朵听而不是眼睛看：多用短句、留出停顿，少用层层嵌套的长定语。' },
+        { name: '人物特写', short: '侧写 · 处境', tip: '聚焦一个具体的人和他的生活细节，用他做的决定说话，不要替他贴标签。' },
+        { name: '科普说明文', short: '机制 · 清晰', tip: '假装读者完全外行，先把底层运转逻辑讲明白，再落到它怎么影响日常。' },
+        { name: '对话体 / 剧本', short: '交锋 · 留白', tip: '只靠人物对话和括号里的极简动作推动情绪，删掉一切全知旁白解释。' },
+        { name: '文化 / 书影评', short: '拆解 · 映射', tip: '别停留在复述剧情或夸“很震撼”，挖出它击中当下哪一种共同情绪。' },
+        { name: '调查手记', short: '现场 · 多声部', tip: '模拟记者采访视角，至少呈现两种利益不同的受访者声音，不急着下判词。' },
+        { name: '辩论陈词', short: '锋利 · 预判', tip: '先稳稳占住己方定义权，再用一段话主动替对方摆出最强反驳并拆掉它。' },
+        { name: '散文随笔', short: '气息 · 余味', tip: '可以跳跃，但全篇得有一条暗线；收尾留白，别把意思说满。' }
+      ];
+
+      const ANGLES = [
+        { name: '亲历者第一人称', sub: '贴身写感受与犹豫' },
+        { name: '冷静旁观者', sub: '像纪录片镜头一样克制' },
+        { name: '反方辩护视角', sub: '替你不认同的那一边说话' },
+        { name: '十年后回望', sub: '把当下当成一桩旧事来复盘' },
+        { name: '老人或孩子的眼睛', sub: '打破成年人的习以为常' },
+        { name: '一线普通从业者', sub: '骑手、店主、客服或维修工' },
+        { name: '规则制定者', sub: '站在算总账、顾两难的位置' },
+        { name: '一件物品的视角', sub: '以物观人，不许低幼卖萌' },
+        { name: '初来乍到的外乡人', sub: '用陌生感重新打量日常' },
+        { name: '古今对照视角', sub: '请一位古人或旧事作镜像' }
+      ];
+
+      const RULES = [
+        { name: '场景/对话开头', sub: '第一段先写具体画面，不讲大道理' },
+        { name: '禁用套话清单', sub: '禁“随着发展”“不可否认”“值得深思”' },
+        { name: '带入具体数字', sub: '文中至少出现 2 个时间、金额或尺寸' },
+        { name: '全文零感叹号', sub: '删掉所有“！”，靠选词控制力度' },
+        { name: '禁用核心热词', sub: '不直接说出题目关键词，让读者猜' },
+        { name: '画面收尾', sub: '结尾停在动作或细节上，禁止升华说教' },
+        { name: '写足反方原话', sub: '中段写出一段有力反驳，再回应它' },
+        { name: '短句利落训练', sub: '尽量将大多数单句控制在 28 字以内' },
+        { name: '菜市场比喻', sub: '把抽象概念拆成日常可见的比喻' },
+        { name: '一次合理转折', sub: '后半段来一个意外但回头合理的反转' },
+        { name: '克制使用“我”', sub: '第一人称叙述，但全文“我”≤3 次' },
+        { name: '推翻一半直觉', sub: '先写第一直觉，最后修正它的一半' }
+      ];
+
+      const LENGTHS = [
+        { label: '300字 · 15分', words: 300, mins: 15 },
+        { label: '600字 · 25分', words: 600, mins: 25 },
+        { label: '1000字 · 45分', words: 1000, mins: 45 },
+        { label: '1500字 · 60分', words: 1500, mins: 60 }
+      ];
+
+      // Storage keys (completely fresh, zero overlap with any other app)
+      const K_CUSTOM = 'zw_dice_custom_topics_v1';
+      const K_FAV = 'zw_dice_favs_v1';
+      const K_DONE = 'zw_dice_done_v1';
+      const K_DRAFT = 'zw_dice_draft_v1';
+      const K_THEME = 'zw_dice_theme_v1';
+      const K_COUNT = 'zw_dice_roll_count_v1';
+
+      function readStore(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) { return fallback; }
+      }
+      function writeStore(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      let customTopics = readStore(K_CUSTOM, []);
+      let dynamicTopics = [];
+      let feedMeta = null;
+      let favs = readStore(K_FAV, []);
+      let doneList = readStore(K_DONE, []);
+      let rollCount = Number(readStore(K_COUNT, 0)) || 0;
+      let selectedCat = '全部';
+      let selectedLenIdx = 2; // default 1000字 · 45分
+      let locked = { topic: false, genre: false, angle: false, rule: false };
+      let current = null;
+      let isRolling = false;
+
+      // Timer state
+      let timerSecs = LENGTHS[selectedLenIdx].mins * 60;
+      let timerId = null;
+
+      // Elements
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function pick(arr, avoid) {
+        if (!arr.length) return null;
+        if (arr.length === 1) return arr[0];
+        let candidate = arr[Math.floor(Math.random() * arr.length)];
+        if (avoid && candidate === avoid) {
+          candidate = arr[(arr.indexOf(candidate) + 1) % arr.length];
+        }
+        return candidate;
+      }
+
+      // Theme
+      const themeBtn = document.getElementById('themeBtn');
+      const themeColorMeta = document.getElementById('themeColorMeta');
+      function applyTheme(t) {
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = '纸感';
+          if (themeColorMeta) themeColorMeta.setAttribute('content', '#202327');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeBtn.textContent = '夜读';
+          if (themeColorMeta) themeColorMeta.setAttribute('content', '#FBFAF6');
+        }
+      }
+      applyTheme(readStore(K_THEME, 'light'));
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        writeStore(K_THEME, next);
+      });
+
+      // Tabs
+      function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Categories
+      function renderCats() {
+        const strip = document.getElementById('catStrip');
+        strip.innerHTML = CATEGORIES.map(c =>
+          `<button type="button" class="cat-pill ${c === selectedCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+        ).join('');
+      }
+      document.getElementById('catStrip').addEventListener('click', e => {
+        const pill = e.target.closest('.cat-pill');
+        if (!pill) return;
+        selectedCat = pill.dataset.cat;
+        renderCats();
+        if (selectedCat === '我的时事' && customTopics.length === 0) {
+          showToast('你还没加过时事素材，先在上方框里贴一条吧');
+          return;
+        }
+        if ((selectedCat === '今日鲜题' || selectedCat === '中外混采') && dynamicTopics.length === 0) {
+          showToast('暂无动态鲜题，部署后跑一次 GitHub Action 就会填满');
+          return;
+        }
+        if (!locked.topic) rollDice();
+      });
+
+      // Length pills
+      function renderLengths() {
+        const row = document.getElementById('lengthRow');
+        row.innerHTML = '<span class="length-label">篇幅/限时：</span>' + LENGTHS.map((l, idx) =>
+          `<button type="button" class="len-pill ${idx === selectedLenIdx ? 'active' : ''}" data-len="${idx}">${esc(l.label)}</button>`
+        ).join('');
+      }
+      document.getElementById('lengthRow').addEventListener('click', e => {
+        const pill = e.target.closest('.len-pill');
+        if (!pill) return;
+        selectedLenIdx = Number(pill.dataset.len);
+        renderLengths();
+        if (!timerId) {
+          timerSecs = LENGTHS[selectedLenIdx].mins * 60;
+          updateTimerUI();
+        }
+      });
+
+      function getFreshDynamicTopics() {
+        if (!dynamicTopics.length) return [];
+        const dates = dynamicTopics.map(t => t.date || '').filter(Boolean).sort().reverse();
+        const latest = dates[0];
+        if (!latest) return dynamicTopics.slice(0, 12);
+        const cut = new Date(latest + 'T00:00:00');
+        cut.setDate(cut.getDate() - 2);
+        const cutStr = `${cut.getFullYear()}-${String(cut.getMonth() + 1).padStart(2, '0')}-${String(cut.getDate()).padStart(2, '0')}`;
+        const fresh = dynamicTopics.filter(t => (t.date || '') >= cutStr);
+        return fresh.length ? fresh : dynamicTopics.slice(0, 12);
+      }
+
+      function getTopicPool() {
+        const allCustom = customTopics.map(t => ({ cat: '我的时事', short: t.length > 12 ? t.slice(0, 12) + '…' : t, text: t, isCustom: true }));
+        if (selectedCat === '全部') return allCustom.concat(dynamicTopics, BUILTIN_TOPICS);
+        if (selectedCat === '今日鲜题') {
+          const fresh = getFreshDynamicTopics();
+          return fresh.length ? fresh : BUILTIN_TOPICS;
+        }
+        if (selectedCat === '中外混采') return dynamicTopics.length ? dynamicTopics : BUILTIN_TOPICS;
+        if (selectedCat === '我的时事') return allCustom.length ? allCustom : BUILTIN_TOPICS;
+        const mixed = dynamicTopics.concat(BUILTIN_TOPICS).filter(t => t.cat === selectedCat);
+        return mixed.length ? mixed : BUILTIN_TOPICS;
+      }
+
+      function renderPrompt() {
+        if (!current) return;
+        const t = current.topic;
+        document.getElementById('val-topic').textContent = t.short;
+        document.getElementById('sub-topic').textContent = t.source ? `${t.cat} · ${t.source}` : t.cat;
+        document.getElementById('val-genre').textContent = current.genre.name;
+        document.getElementById('sub-genre').textContent = current.genre.short;
+        document.getElementById('val-angle').textContent = current.angle.name;
+        document.getElementById('sub-angle').textContent = current.angle.sub;
+        document.getElementById('val-rule').textContent = current.rule.name;
+        document.getElementById('sub-rule').textContent = current.rule.sub;
+
+        document.getElementById('sheetNo').textContent = 'NO. ' + String(rollCount).padStart(3, '0') + ' · ' + t.cat + (t.date ? ' · ' + t.date : '');
+
+        // 来源条
+        const sourceBar = document.getElementById('sourceBar');
+        const sourceLink = document.getElementById('sourceLink');
+        if (t.source) {
+          document.getElementById('sourceName').textContent = t.source;
+          document.getElementById('sourceTitleText').textContent = t.source_title ? `原题：${t.source_title}` : '';
+          if (t.url) {
+            sourceLink.href = t.url;
+            sourceLink.style.display = 'inline';
+          } else {
+            sourceLink.style.display = 'none';
+          }
+          sourceBar.classList.add('show');
+        } else {
+          sourceBar.classList.remove('show');
+        }
+
+        // 核心矛盾标签
+        const tensionEl = document.getElementById('tensionBadge');
+        if (t.tension) {
+          tensionEl.textContent = '核心张力：' + t.tension;
+          tensionEl.classList.add('show');
+        } else {
+          tensionEl.classList.remove('show');
+        }
+
+        // 折叠切入思路
+        const angleDetails = document.getElementById('angleHints');
+        const angleList = document.getElementById('angleHintsList');
+        angleDetails.removeAttribute('open');
+        if (Array.isArray(t.angles) && t.angles.length) {
+          angleList.innerHTML = t.angles.map(a => `<li>${esc(a)}</li>`).join('');
+          angleDetails.classList.add('show');
+        } else {
+          angleDetails.classList.remove('show');
+        }
+
+        if (t.isCustom) {
+          document.getElementById('promptMaterial').textContent = `【时事材料】${t.text}`;
+        } else {
+          document.getElementById('promptMaterial').textContent = t.text;
+        }
+        document.getElementById('taskText').textContent =
+          `请采用「${current.angle.name}」，写一篇【${current.genre.name}】回应上述材料。`;
+        document.getElementById('genreTip').textContent = current.genre.tip;
+        document.getElementById('ruleText').textContent = `${current.rule.name}——${current.rule.sub}。`;
+
+        // Sync pin in write view
+        document.getElementById('writePinMeta').textContent =
+          `${current.genre.name} · ${current.angle.name} · ${current.rule.name}`;
+        document.getElementById('writePinBody').textContent = current.topic.text;
+      }
+
+      function rollDice(forcedTopic) {
+        if (isRolling) return;
+        isRolling = true;
+        const keys = ['topic', 'genre', 'angle', 'rule'];
+        keys.forEach(k => {
+          if (!locked[k] || (k === 'topic' && forcedTopic)) {
+            document.getElementById('die-' + k).classList.add('rolling');
+          }
+        });
+
+        setTimeout(() => {
+          const pool = getTopicPool();
+          const prev = current || { topic: null, genre: null, angle: null, rule: null };
+          const nextTopic = forcedTopic ? forcedTopic : (locked.topic && prev.topic ? prev.topic : pick(pool, prev.topic));
+          const nextGenre = locked.genre && prev.genre ? prev.genre : pick(GENRES, prev.genre);
+          const nextAngle = locked.angle && prev.angle ? prev.angle : pick(ANGLES, prev.angle);
+          const nextRule = locked.rule && prev.rule ? prev.rule : pick(RULES, prev.rule);
+
+          keys.forEach(k => document.getElementById('die-' + k).classList.remove('rolling'));
+          current = { topic: nextTopic, genre: nextGenre, angle: nextAngle, rule: nextRule };
+          rollCount++;
+          writeStore(K_COUNT, rollCount);
+          renderPrompt();
+          isRolling = false;
+        }, 320);
+      }
+
+      // Lock/unlock dice
+      function updateLockUI() {
+        ['topic', 'genre', 'angle', 'rule'].forEach(k => {
+          document.getElementById('die-' + k).classList.toggle('locked', locked[k]);
+          document.getElementById('lock-' + k).textContent = locked[k] ? '已锁' : '点锁';
+        });
+      }
+      document.querySelectorAll('.die-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const k = card.dataset.lock;
+          locked[k] = !locked[k];
+          updateLockUI();
+        });
+      });
+
+      document.getElementById('unlockAllBtn').addEventListener('click', () => {
+        locked = { topic: false, genre: false, angle: false, rule: false };
+        updateLockUI();
+        showToast('四颗骰子已全部解锁');
+      });
+
+      document.getElementById('rollBtn').addEventListener('click', () => rollDice());
+
+      // Paste current-events shortcut
+      document.getElementById('useNewsBtn').addEventListener('click', () => {
+        const inp = document.getElementById('newsInput');
+        const val = inp.value.trim();
+        if (!val) {
+          showToast('先在框里贴一句话或新闻标题');
+          return;
+        }
+        if (!customTopics.includes(val)) {
+          customTopics.unshift(val);
+          customTopics = customTopics.slice(0, 50);
+          writeStore(K_CUSTOM, customTopics);
+          renderBank();
+        }
+        inp.value = '';
+        locked.topic = true;
+        updateLockUI();
+        const topicObj = { cat: '我的时事', short: val.length > 12 ? val.slice(0, 12) + '…' : val, text: val, isCustom: true };
+        rollDice(topicObj);
+        showToast('已锁定这条时事，正在搭配体裁和视角');
+      });
+
+      // Prompt copy / save / write
+      function formatPromptText() {
+        const l = LENGTHS[selectedLenIdx];
+        return [
+          `【作文命题单 NO.${String(rollCount).padStart(3, '0')}】`,
+          `题材（${current.topic.cat}${current.topic.source ? ' · ' + current.topic.source : ''}）：${current.topic.text}`,
+          `体裁：${current.genre.name}（${current.genre.tip}）`,
+          `视角：${current.angle.name}（${current.angle.sub}）`,
+          `要求：${current.rule.name}（${current.rule.sub}）`,
+          `建议：${l.label}`
+        ].join('\n');
+      }
+
+      document.getElementById('copyPromptBtn').addEventListener('click', () => {
+        if (!current) return;
+        copyText(formatPromptText(), '命题单已复制');
+      });
+
+      document.getElementById('saveFavBtn').addEventListener('click', () => {
+        if (!current) return;
+        favs.unshift({
+          id: Date.now(),
+          topic: current.topic,
+          genre: current.genre,
+          angle: current.angle,
+          rule: current.rule,
+          lenIdx: selectedLenIdx,
+          date: todayStr()
+        });
+        favs = favs.slice(0, 40);
+        writeStore(K_FAV, favs);
+        renderBank();
+        showToast('已收藏到「题库与记录」');
+      });
+
+      document.getElementById('goWriteBtn').addEventListener('click', () => {
+        if (!timerId) {
+          timerSecs = LENGTHS[selectedLenIdx].mins * 60;
+          updateTimerUI();
+        }
+        switchTab('write');
+      });
+
+      // Write view timer & autosave
+      function updateTimerUI() {
+        const m = String(Math.floor(timerSecs / 60)).padStart(2, '0');
+        const s = String(timerSecs % 60).padStart(2, '0');
+        document.getElementById('timerClock').textContent = `${m}:${s}`;
+      }
+      document.getElementById('timerToggleBtn').addEventListener('click', function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          this.textContent = '继续计时';
+        } else {
+          if (timerSecs <= 0) timerSecs = LENGTHS[selectedLenIdx].mins * 60;
+          this.textContent = '暂停';
+          timerId = setInterval(() => {
+            if (timerSecs > 0) {
+              timerSecs--;
+              updateTimerUI();
+            } else {
+              clearInterval(timerId);
+              timerId = null;
+              document.getElementById('timerToggleBtn').textContent = '重新开始';
+              showToast('时间到，先停笔通读一遍');
+            }
+          }, 1000);
+        }
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        timerSecs = LENGTHS[selectedLenIdx].mins * 60;
+        updateTimerUI();
+        document.getElementById('timerToggleBtn').textContent = '开始计时';
+      });
+
+      const draftTitle = document.getElementById('draftTitle');
+      const draftBody = document.getElementById('draftBody');
+      const draftSaved = readStore(K_DRAFT, { title: '', body: '' });
+      draftTitle.value = draftSaved.title || '';
+      draftBody.value = draftSaved.body || '';
+
+      function syncDraft() {
+        const len = draftBody.value.replace(/\s+/g, '').length;
+        const target = LENGTHS[selectedLenIdx].words;
+        document.getElementById('draftStats').textContent = `${len} 字 / 目标 ${target} 字`;
+        writeStore(K_DRAFT, { title: draftTitle.value, body: draftBody.value });
+      }
+      syncDraft();
+      draftTitle.addEventListener('input', syncDraft);
+      draftBody.addEventListener('input', syncDraft);
+
+      document.getElementById('copyDraftBtn').addEventListener('click', () => {
+        const content = (draftTitle.value.trim() ? draftTitle.value.trim() + '\n\n' : '') + draftBody.value;
+        copyText(content, '正文已复制');
+      });
+
+      document.getElementById('exportDraftBtn').addEventListener('click', () => {
+        const md = [
+          draftTitle.value.trim() ? `# ${draftTitle.value.trim()}` : '# 未命名习作',
+          '',
+          current ? `> 题材：${current.topic.text}\n> 体裁：${current.genre.name} ｜ 视角：${current.angle.name} ｜ 要求：${current.rule.name}` : '',
+          '',
+          draftBody.value
+        ].join('\n');
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `写作练习-${todayStr()}.md`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已导出 Markdown 文件');
+      });
+
+      document.getElementById('finishDraftBtn').addEventListener('click', () => {
+        const body = draftBody.value.trim();
+        if (!body) {
+          showToast('还没写字呢，写几句再归档');
+          return;
+        }
+        doneList.unshift({
+          id: Date.now(),
+          date: todayStr(),
+          title: draftTitle.value.trim() || '未命名习作',
+          genre: current ? current.genre.name : '自由练笔',
+          topicShort: current ? current.topic.short : '自由题材',
+          words: body.replace(/\s+/g, '').length,
+          body: body
+        });
+        doneList = doneList.slice(0, 60);
+        writeStore(K_DONE, doneList);
+        draftTitle.value = '';
+        draftBody.value = '';
+        syncDraft();
+        renderBank();
+        showToast('已归档到「已完成练习」');
+        switchTab('bank');
+      });
+
+      // Bank view
+      document.getElementById('bankAddBtn').addEventListener('click', () => {
+        const inp = document.getElementById('bankInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        if (!customTopics.includes(val)) {
+          customTopics.unshift(val);
+          customTopics = customTopics.slice(0, 50);
+          writeStore(K_CUSTOM, customTopics);
+          renderBank();
+          showToast('已加入你的时事题库');
+        }
+        inp.value = '';
+      });
+
+      function renderBank() {
+        document.getElementById('customCount').textContent = customTopics.length + ' 条';
+        document.getElementById('favCount').textContent = favs.length + ' 题';
+        document.getElementById('doneCount').textContent = doneList.length + ' 篇';
+
+        const cUl = document.getElementById('customList');
+        cUl.innerHTML = customTopics.length
+          ? customTopics.map((t, i) => `
+              <li class="list-item">
+                <div class="list-item-body" data-use-custom="${i}"><span class="tag news">时事</span>${esc(t)}</div>
+                <button type="button" class="del-btn" data-del-custom="${i}" title="删除">×</button>
+              </li>`).join('')
+          : `<li class="list-item" style="color:var(--muted);">暂无自添素材。平时看到有意思的新闻随手贴进来，摇题就会抽到。</li>`;
+
+        const fUl = document.getElementById('favList');
+        fUl.innerHTML = favs.length
+          ? favs.map((f, i) => `
+              <li class="list-item">
+                <div class="list-item-body" data-use-fav="${i}">
+                  <span class="tag">${esc(f.genre.name)}</span>
+                  <strong>${esc(f.topic.short)}</strong>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(f.angle.name)} · ${esc(f.rule.name)} · ${esc(f.date)}</div>
+                </div>
+                <button type="button" class="del-btn" data-del-fav="${i}" title="删除">×</button>
+              </li>`).join('')
+          : `<li class="list-item" style="color:var(--muted);">还没有收藏的命题单。</li>`;
+
+        const dUl = document.getElementById('doneList');
+        dUl.innerHTML = doneList.length
+          ? doneList.map((d, i) => `
+              <li class="list-item">
+                <div class="list-item-body" data-copy-done="${i}">
+                  <span class="tag">${esc(d.genre)}</span>
+                  <strong>${esc(d.title)}</strong>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(d.topicShort)} · ${d.words} 字 · ${esc(d.date)}（点击复制）</div>
+                </div>
+                <button type="button" class="del-btn" data-del-done="${i}" title="删除">×</button>
+              </li>`).join('')
+          : `<li class="list-item" style="color:var(--muted);">写完一篇并点击「完成并归档」后会出现在这里。</li>`;
+      }
+
+      document.getElementById('view-bank').addEventListener('click', e => {
+        const t = e.target;
+        if (t.dataset.delCustom !== undefined) {
+          customTopics.splice(Number(t.dataset.delCustom), 1);
+          writeStore(K_CUSTOM, customTopics);
+          renderBank();
+          return;
+        }
+        if (t.dataset.delFav !== undefined) {
+          favs.splice(Number(t.dataset.delFav), 1);
+          writeStore(K_FAV, favs);
+          renderBank();
+          return;
+        }
+        if (t.dataset.delDone !== undefined) {
+          doneList.splice(Number(t.dataset.delDone), 1);
+          writeStore(K_DONE, doneList);
+          renderBank();
+          return;
+        }
+        const uc = t.closest('[data-use-custom]');
+        if (uc) {
+          const text = customTopics[Number(uc.dataset.useCustom)];
+          locked.topic = true;
+          updateLockUI();
+          rollDice({ cat: '我的时事', short: text.length > 12 ? text.slice(0, 12) + '…' : text, text, isCustom: true });
+          switchTab('roll');
+          return;
+        }
+        const uf = t.closest('[data-use-fav]');
+        if (uf) {
+          const f = favs[Number(uf.dataset.useFav)];
+          current = { topic: f.topic, genre: f.genre, angle: f.angle, rule: f.rule };
+          selectedLenIdx = f.lenIdx !== undefined ? f.lenIdx : 2;
+          renderLengths();
+          renderPrompt();
+          switchTab('roll');
+          showToast('已载入收藏的命题单');
+          return;
+        }
+        const cd = t.closest('[data-copy-done]');
+        if (cd) {
+          const d = doneList[Number(cd.dataset.copyDone)];
+          copyText(`《${d.title}》\n\n${d.body}`, '已复制这篇归档习作');
+        }
+      });
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('请手动长按复制'); }
+        document.body.removeChild(ta);
+      }
+
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+
+      // 动态拉取 ./topics.json（GitHub Actions 每日生成）
+      function renderFeedStatus() {
+        const pill = document.getElementById('syncPill');
+        const metaEl = document.getElementById('feedMetaText');
+        const gridEl = document.getElementById('feedStatusGrid');
+
+        if (!feedMeta || !dynamicTopics.length) {
+          pill.textContent = '内置题库';
+          pill.classList.add('offline');
+          if (feedMeta && Array.isArray(feedMeta.source_status) && feedMeta.source_status.length) {
+            metaEl.textContent = `topics.json 已连接，但当前暂无条目（信源成功 ${feedMeta.total_feeds_ok || 0}/${feedMeta.total_feeds || 0}）。去 GitHub Actions 点 Run workflow 即可抓取。`;
+            gridEl.innerHTML = feedMeta.source_status.map(s =>
+              `<span class="feed-chip ${s.ok ? 'ok' : 'fail'}">${esc(s.name)} ${s.ok ? '✓' : '×'}</span>`
+            ).join('');
+          }
+          return;
+        }
+
+        const stamp = feedMeta.updated_at ? feedMeta.updated_at.slice(5, 16).replace('T', ' ') : '已同步';
+        pill.textContent = `鲜题 ${dynamicTopics.length} · ${stamp.slice(0, 5)}`;
+        pill.classList.remove('offline');
+
+        const modeLabel = feedMeta.ai_rewritten ? `AI 改写 (${feedMeta.provider || 'ok'})` : 'RSS 原始摘要（未配 AI Key 或暂时回退）';
+        metaEl.innerHTML = `最近更新：<strong>${esc(stamp)}</strong> ｜ 今日新增：<strong>${feedMeta.new_today || 0}</strong> 题 ｜ 滚动总池：<strong>${dynamicTopics.length}</strong> 题<br/>信源成功：<strong>${feedMeta.total_feeds_ok || 0}/${feedMeta.total_feeds || 0}</strong> ｜ 加工模式：${esc(modeLabel)}`;
+
+        if (Array.isArray(feedMeta.source_status)) {
+          gridEl.innerHTML = feedMeta.source_status.map(s =>
+            `<span class="feed-chip ${s.ok ? 'ok' : 'fail'}" title="${esc(s.ok ? ('新增 ' + (s.fresh || 0) + ' 条') : (s.error || '失败'))}">${esc(s.name)} ${s.ok ? ('+' + (s.fresh || 0)) : '×'}</span>`
+          ).join('');
+        }
+      }
+
+      const K_TOPICS_CACHE = 'zw_dice_topics_cache_v1';
+
+      function applyTopicsData(data) {
+        feedMeta = data;
+        if (data && Array.isArray(data.topics)) {
+          dynamicTopics = data.topics.filter(t => t && t.short && t.text).map(t => ({
+            id: t.id,
+            cat: t.cat || '国际时代',
+            short: t.short,
+            text: t.text,
+            tension: t.tension || '',
+            angles: Array.isArray(t.angles) ? t.angles : [],
+            source: t.source || '',
+            source_title: t.source_title || '',
+            url: t.url || '',
+            lang: t.lang || 'en',
+            date: t.date || '',
+            rewritten: !!t.rewritten
+          }));
+        }
+      }
+
+      async function loadDynamicTopics(showNotice) {
+        try {
+          const res = await fetch('./topics.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          applyTopicsData(data);
+          if (dynamicTopics.length) {
+            writeStore(K_TOPICS_CACHE, data);
+          }
+
+          renderFeedStatus();
+          if (showNotice) {
+            showToast(dynamicTopics.length ? `已同步 ${dynamicTopics.length} 道中外鲜题` : 'topics.json 暂无新题，当前使用内置题库');
+          }
+          if (dynamicTopics.length && (!current || !current.topic.source) && !locked.topic) {
+            selectedCat = '今日鲜题';
+            renderCats();
+            rollDice();
+          }
+        } catch (e) {
+          const cached = readStore(K_TOPICS_CACHE, null);
+          if (cached && Array.isArray(cached.topics) && cached.topics.length) {
+            applyTopicsData(cached);
+            renderFeedStatus();
+            if (showNotice) {
+              showToast('当前离线，已切回上次同步的 ' + dynamicTopics.length + ' 道鲜题');
+            }
+          } else {
+            feedMeta = null;
+            renderFeedStatus();
+            if (showNotice) {
+              showToast('未检测到 topics.json（继续使用内置 40 题）');
+            }
+          }
+        }
+      }
+
+      document.getElementById('syncPill').addEventListener('click', () => loadDynamicTopics(true));
+      document.getElementById('refreshTopicsBtn').addEventListener('click', () => loadDynamicTopics(true));
+
+      // Init
+      renderCats();
+      renderLengths();
+      renderBank();
+      updateTimerUI();
+      // 先读本地缓存鲜题秒开，再后台拉取最新 topics.json
+      const initCached = readStore(K_TOPICS_CACHE, null);
+      if (initCached && Array.isArray(initCached.topics) && initCached.topics.length) {
+        applyTopicsData(initCached);
+        renderFeedStatus();
+      }
+      rollDice();
+      loadDynamicTopics(false);
+
+      // 注册 Service Worker（支持离线打开 & 添加到手机桌面）
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
