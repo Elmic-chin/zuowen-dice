@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-30T13:33:31+08:00",
-  "ai_rewritten": true,
-  "provider": "gemini:gemini-3.5-flash-lite",
-  "total_feeds_ok": 10,
+  "schema_version": 2,
+  "updated_at": "2026-12-30T14:37:42+08:00",
+  "ai_rewritten": false,
+  "provider": "fallback-rss",
+  "total_feeds_ok": 11,
   "total_feeds": 12,
   "new_today": 12,
   "source_status": [
@@ -69,8 +70,8 @@
     {
       "name": "虎嗅",
       "lang": "zh",
-      "ok": false,
-      "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>"
+      "ok": true,
+      "fresh": 4
     },
     {
       "name": "36氪",
@@ -82,207 +83,183 @@
   "topics": [
     {
       "id": "8e37960c8313",
-      "cat": "社会民生",
-      "short": "悲剧后的社区裂痕",
-      "text": "华裔厨师梁杰财在纽约遇害后，社交网络迅速涌现针对亚裔移民与特定族群的偏执言论，社区原本脆弱的共存关系遭到极端情绪撕裂。当突发刑事案件演变成群体对立的催化剂，真相往往隐匿于声浪背后。公共空间该如何容纳不同群体的创伤与恐惧，而不沦为宣泄仇恨的猎场？",
-      "tension": "群体创伤 vs 网络仇恨",
-      "angles": [
-        "探讨悲剧事件如何被网络算法异化为群体极化的燃料。",
-        "分析多元文化社区中重建信任与倾听机制的具体路径。"
-      ],
+      "cat": "国际时代",
+      "short": "Trump is ravag…",
+      "text": "Trump is ravaging the Cuban economy — and making it more reliant on the US。Washington pulls Havana more tightly into its own orbit while seeking to sever the island’s connections to other nations",
+      "tension": "",
+      "angles": [],
       "source": "Financial Times",
       "source_title": "Trump is ravaging the Cuban economy — and making it more reliant on the US",
       "url": "https://www.ft.com/content/7b119ea3-322b-4245-82ff-5978c5077f46?syn-25a6b1a6=1",
       "lang": "en",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "8b8e730593dd",
       "cat": "职场经济",
-      "short": "华强北的芯片迷局",
-      "text": "深圳华强北的柜台里，普通创业者正热火朝天地销售搭载海外高端算力的硬件产品，以求在市场中寻得生机。但在审视全球供应链的人眼中，这些充满烟火气的毛细血管却构成了敏感技术监管的巨大漏洞。底层个体的谋生拼搏，究竟该如何与大国之间的科技博弈划清界限？",
-      "tension": "个体谋生 vs 技术地缘政治",
-      "angles": [
-        "切入普通商户的生存哲学，探讨大国禁令对微观经济的穿透力。",
-        "反思全球化产业链中，创新活力与合规监管的永恒张力。"
-      ],
+      "short": "地方选举后台湾政治三大焦点",
+      "text": "地方选举后台湾政治三大焦点。林原：台湾地方选举结束不久，“政治余震”并未完全平息，这涉及县市首长选举、选后党内检讨与人事变动，以及立委补选。",
+      "tension": "",
+      "angles": [],
       "source": "FT中文网",
       "source_title": "地方选举后台湾政治三大焦点",
       "url": "https://www.ftchinese.com/story/ab322b4e-2de1-49b8-aae8-1caf62a0b498",
       "lang": "zh",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "35cbf4653355",
-      "cat": "国际时代",
-      "short": "华盛顿的古巴选项",
-      "text": "美军对古巴发动军事打击后，华盛顿试图通过极限施压将哈瓦那更深地拉入自身轨道，却也遭到了联合国的强烈谴责与盟友的内部质疑。这种无视既有国际规则的干预手段，不仅未能彻底解决地缘难题，反而让区域局势陷入更深的混乱。强权意志与国际法框架之间，边界究竟在哪里？",
-      "tension": "强权单边主义 vs 国际法秩序",
-      "angles": [
-        "分析军事干预在现代地缘政治中边际效用的递减与反噬。",
-        "探讨小国在超级大国势力范围挤压下的生存策略与自主性。"
-      ],
+      "cat": "科技AI",
+      "short": "Dog days for t…",
+      "text": "Dog days for the pet health market。Rising prices have curtailed demand and made the US industry a target for lawmakers and regulators",
+      "tension": "",
+      "angles": [],
       "source": "FT Opinion",
       "source_title": "Dog days for the pet health market",
       "url": "https://www.ft.com/content/b45dadd4-3830-44a9-9be7-10f61fcddcd0?syn-25a6b1a6=1",
       "lang": "en",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "20a159729ecc",
-      "cat": "职场经济",
-      "short": "加密货币信任崩塌",
-      "text": "数字资产市场近期遭遇剧烈暴跌，抹去的不仅是投资者的账面财富，更是市场对去中心化金融底层逻辑的持久信心。当密码学构建的防线在现实流动性危机面前失守，人们开始追问虚拟共识的脆弱本质。由代码和算法支撑的金融大厦，究竟由谁来为其最终的溃败负责？",
-      "tension": "算法共识 vs 现实金融信任",
-      "angles": [
-        "剖析虚拟资产在极端行情下暴露的脆弱性与监管真空。",
-        "讨论人类对技术工具的绝对信仰在经济周期面前的幻灭。"
-      ],
+      "cat": "国际时代",
+      "short": "中俄在聯合國譴責美國空襲古巴…",
+      "text": "中俄在聯合國譴責美國空襲古巴，美方為行動辯護。俄羅斯和中國代表均譴責美國對古巴的襲擊；聯合國秘書長古特雷斯（António Guterres）指美國違反國際法。",
+      "tension": "",
+      "angles": [],
       "source": "BBC中文",
       "source_title": "中俄在聯合國譴責美國空襲古巴，美方為行動辯護",
       "url": "https://www.bbc.com/zhongwen/articles/cmvggezz7wn5o/trad?at_medium=RSS&at_campaign=rss",
       "lang": "zh",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "388e205336ce",
-      "cat": "科技AI",
-      "short": "AI时代的预言陷阱",
-      "text": "在医学与日常生活中，人工智能凭借海量数据对人类未来的健康状况和命运进行精准预测。然而，当冰冷的概率结果被过早赋予宿命色彩，个体的能动性与抗争精神便在无形中遭到剥削。面对机器给出的未来剧本，人类究竟该顺从指引，还是奋力打破算法设定的预言？",
-      "tension": "数据概率预测 vs 个体自由意志",
-      "angles": [
-        "探讨医学与生活中过度依赖预测带来的异化与心理暗示。",
-        "审视算法工具在提供便利的同时，对人类主动性的隐性剥夺。"
-      ],
+      "cat": "古今人文",
+      "short": "Democrats’ top…",
+      "text": "Democrats’ top challenge in Congress? Outmanoeuvring the ‘Vetoer in Chief’。There have been plenty of coalitions this year. And even within individual parties, positions appear irreconcilable. Can",
+      "tension": "",
+      "angles": [],
       "source": "Monocle",
       "source_title": "Democrats’ top challenge in Congress? Outmanoeuvring the ‘Vetoer in Chief’",
       "url": "https://monocle.com/affairs/politics/democrats-top-challenge-in-congress-outmanoeuvring-the-vetoer-in-chief/",
       "lang": "en",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
-      "id": "b836dd41d6eb",
-      "cat": "社会民生",
-      "short": "有毒关系的生理代价",
-      "text": "最新健康研究显示，生命中每一个长期相处的有毒个体，都会以真切的生理指标下降为代价，让人的身体提前变老。为了维护社交体面而强行容忍精神消耗，正在成为现代人隐秘的健康杀手。在人际关系的断舍离中，个体的自我保护与社会连结之间该如何平衡？",
-      "tension": "情感社交惯性 vs 身体健康自保",
-      "angles": [
-        "从微观个体出发，探讨亲密关系中边界感缺失的沉重代价。",
-        "分析现代社会将心理压力具象化为生理指标的文化现象。"
-      ],
+      "id": "d344140461a7",
+      "cat": "国际时代",
+      "short": "打击古巴为抗衡俄中影响力？特…",
+      "text": "打击古巴为抗衡俄中影响力？特朗普外交政策混乱矛盾。ANTON TROIANOVSKI, 黄安伟 2026年12月30日 上月，特朗普总统与俄罗斯总统弗拉基米尔·V·普京、中国国家主席习近平在中国深圳。 Doug Mills/The New York Times 特朗普总统表示，他打击古巴是",
+      "tension": "",
+      "angles": [],
       "source": "纽约时报中文网",
-      "source_title": "梁杰财悲剧发生后，被放大的网络对立与重现的社区裂痕",
-      "url": "https://cn.nytimes.com/usa/20261230/subway-killing-response-online-in-person/",
+      "source_title": "打击古巴为抗衡俄中影响力？特朗普外交政策混乱矛盾",
+      "url": "https://cn.nytimes.com/usa/20261230/cuba-russia-china-trump/",
       "lang": "zh",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "38b7c2a17558",
-      "cat": "国际时代",
-      "short": "印日数字秩序试炼",
-      "text": "印度与日本正在加速深化数字技术伙伴关系，试图在东亚及南亚的大国竞争格局中开辟独立的技术分工道路。这场合作既扎根于各自急需升级的产业利益，又时刻受到本土配套短板与微妙地缘政治分化的掣肘。中等技术大国能否在巨头夹缝中真正重塑区域数字规则？",
-      "tension": "本土产业野心 vs 地缘规则约束",
-      "angles": [
-        "评估中等强国通过区域技术联盟突破大国垄断的可行性。",
-        "探讨数字经济时代技术标准如何成为重组地缘政治的工具。"
-      ],
+      "cat": "科技AI",
+      "short": "The Lawlessnes…",
+      "text": "The Lawlessness of Trump’s Attack on Cuba。The President and his lieutenants, Marco Rubio and Pete Hegseth, are pursuing a new Manifest Destiny that seems destined",
+      "tension": "",
+      "angles": [],
       "source": "The New Yorker · News",
       "source_title": "The Lawlessness of Trump’s Attack on Cuba",
       "url": "https://www.newyorker.com/news/global-notes/the-lawlessness-of-trumps-attack-on-cuba",
       "lang": "en",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
+    },
+    {
+      "id": "624fea691487",
+      "cat": "科技AI",
+      "short": "Anthropic为何如此敌…",
+      "text": "Anthropic为何如此敌视中国？。本文来自微信公众号： 格隆 ，作者：哥吉拉 熟悉Anthropic的人都知道，这家公司对中国的态度，是最扎眼的。 2025年9月，它就直接出台公司禁令，明确表态任何直接或间接由中国实体持股超过50%的企业，不管注册在哪里，都不准用Claud",
+      "tension": "",
+      "angles": [],
+      "source": "虎嗅",
+      "source_title": "Anthropic为何如此敌视中国？",
+      "url": "https://www.huxiu.com/article/4918379.html?f=rss",
+      "lang": "zh",
+      "date": "2026-12-30",
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "88266c2c6f2c",
-      "cat": "古今人文",
-      "short": "活佛转世的地缘回响",
-      "text": "远在北方的蒙古国公开认定了一名十一岁男童为最高藏传佛教领袖，随即引发了有关传统宗教正统性与现实政治权力的博弈。宗教仪式的古老传承在当代主权国家的宏大叙事中碰撞出激烈的火花。当跨越国界的信仰认同遭遇现实政治关切，其边界又该如何划定？",
-      "tension": "传统宗教传承 vs 现实政治主权",
-      "angles": [
-        "剖析宗教信仰的跨国网络如何被卷入现代地缘政治棋局。",
-        "观察非大国主体在处理敏感灵性事务时的自主权与外部压力。"
-      ],
+      "cat": "职场经济",
+      "short": "印日数字技术伙伴关系深化将推…",
+      "text": "印日数字技术伙伴关系深化将推动东亚数字秩序重塑。王英良：日印技术伙伴关系，本质上是中等技术大国之间一场面向未来的分工试验，它扎根产业利益，借地缘政治分化与竞争大势提速，却始终受制于本土配套短板、规则理念差异和大国博弈等多重约束。",
+      "tension": "",
+      "angles": [],
       "source": "FT中文网",
       "source_title": "印日数字技术伙伴关系深化将推动东亚数字秩序重塑",
       "url": "https://www.ftchinese.com/story/5e00e458-58d7-4d24-adf8-da0afa64e799",
       "lang": "zh",
       "date": "2026-12-30",
-      "rewritten": true
-    },
-    {
-      "id": "69fe8128bc85",
-      "cat": "古今人文",
-      "short": "成衣背后的自我隐匿",
-      "text": "知名设计师乌米特·贝南坚持认为，高级服装不应张扬设计师的个人风格，而应当成为穿戴者找回真实自我的容器。在符号化和品牌溢价盛行的时尚工业里，这种追求去中心化的服装美学显得特立独行。当消费主义试图通过外在标签定义个体时，服装究竟是束缚还是解放？",
-      "tension": "设计师个人符号 vs 穿戴者本真自我",
-      "angles": [
-        "反思当代时尚消费中品牌标签对独立审美的异化与压制。",
-        "探讨物质实体在建构现代人内在认同感时扮演的角色。"
-      ],
-      "source": "BBC中文",
-      "source_title": "蒙古認定11歲男童為最高藏傳佛教領袖 北京不滿",
-      "url": "https://www.bbc.com/zhongwen/articles/cm7998yzp207o/trad?at_medium=RSS&at_campaign=rss",
-      "lang": "zh",
-      "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "b3ddfb610ddd",
-      "cat": "国际时代",
-      "short": "咽喉要道的杠杆效应",
-      "text": "波斯湾那条狭窄的水域在过去一年中再度成为全球供应链最脆弱的神经，狭窄地理形态转化为撬动大国博弈的巨大利益杠杆。任何局部的风吹草动，都能通过这条水道瞬间放大为全球经济的集体焦虑。人类对全球化互联互通的依赖，反倒成了地缘政治中最致命的软肋？",
-      "tension": "地理枢纽控制权 vs 全球供应链脆弱性",
-      "angles": [
-        "分析关键地缘咽喉要道在现代贸易战中的绝对筹码价值。",
-        "探讨全球化时代基础设施的高度集中带来的系统性风险。"
-      ],
+      "cat": "科技AI",
+      "short": "Rubio and the…",
+      "text": "Rubio and the political perils of Trump’s Cuba offensive。The US secretary of state’s decades-long campaign against the regime could complicate a campaign for the presidency in 2",
+      "tension": "",
+      "angles": [],
       "source": "Financial Times",
       "source_title": "Rubio and the political perils of Trump’s Cuba offensive",
       "url": "https://www.ft.com/content/6bab2bed-ee8f-43be-a235-b0e08339aef5?syn-25a6b1a6=1",
       "lang": "en",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
-      "id": "0a7401231bb3",
-      "cat": "职场经济",
-      "short": "宠物健康的消费逆流",
-      "text": "随着基础生活成本攀升，美国宠物医疗与健康市场遭遇了罕见的需求降温，并迅速成为监管机构与议员们频频审视的民生靶心。当陪伴经济遭遇高通胀的挤压，曾经被视为“刚需”的毛孩子消费也开始出现阶层分化。宠物产业究竟是不可剥夺的情感寄托，还是资本过度包装的奢侈泡沫？",
-      "tension": "情感陪伴需求 vs 生活成本通胀",
-      "angles": [
-        "观察情感消费赛道在宏观经济周期压力下的真实防御力。",
-        "探讨现代宠物经济商业化泡沫与消费者实际承受力之间的落差。"
-      ],
-      "source": "纽约时报中文网",
-      "source_title": "习近平党内清洗给中国带来日益严重的风险",
-      "url": "https://cn.nytimes.com/opinion/20261230/china-purges-xi-jinping/",
+      "id": "69fe8128bc85",
+      "cat": "国际时代",
+      "short": "蒙古認定11歲男童為最高藏傳…",
+      "text": "蒙古認定11歲男童為最高藏傳佛教領袖 北京不滿。達賴喇嘛於2023年公開認定這名男童為博格多格根活佛世系的最新一代轉世靈童。",
+      "tension": "",
+      "angles": [],
+      "source": "BBC中文",
+      "source_title": "蒙古認定11歲男童為最高藏傳佛教領袖 北京不滿",
+      "url": "https://www.bbc.com/zhongwen/articles/cm7998yzp207o/trad?at_medium=RSS&at_campaign=rss",
       "lang": "zh",
       "date": "2026-12-30",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     },
     {
       "id": "95e85d124db6",
-      "cat": "职场经济",
-      "short": "老牌制造的资金断裂",
-      "text": "曾高调宣称要在太空领域超越马斯克的某国产硬件新星，如今却在生产吸尘器的日常供应链上因资金短缺而陷入停滞。供应商手握发货凭证步步紧逼，大企业注资虽能解燃眉之急，却难掩实体制造业现金流管理的根本沉疴。宏大的创业梦想与残酷的账期现实之间距离多远？",
-      "tension": "宏大商业野心 vs 现实现金流压力",
-      "angles": [
-        "审视硬件制造业在盲目追求跨界叙事后遭遇的现实反噬。",
-        "探讨供应链上下游在企业危机爆发时的博弈与信任重建。"
-      ],
+      "cat": "古今人文",
+      "short": "The Artist Who…",
+      "text": "The Artist Who Made the Year’s Most Famous Mechanical Bird。As the world went crazy about a kerfuffle in a Brooklyn boutique, Bliss Kolb kept working.",
+      "tension": "",
+      "angles": [],
       "source": "The New Yorker · Culture",
       "source_title": "The Artist Who Made the Year’s Most Famous Mechanical Bird",
       "url": "https://www.newyorker.com/culture/persons-of-interest/the-artist-who-made-the-years-most-famous-mechanical-bird",
       "lang": "en",
       "date": "2026-12-29",
-      "rewritten": true
+      "rewritten": false,
+      "match_verified": true
     }
   ]
 }
