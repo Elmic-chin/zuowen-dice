@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-31T07:29:36+08:00",
+  "updated_at": "2027-01-01T07:28:27+08:00",
   "ai_rewritten": true,
   "provider": "gemini:gemini-3.5-flash-lite",
   "total_feeds_ok": 10,
@@ -81,6 +81,186 @@
     }
   ],
   "topics": [
+    {
+      "id": "efd86905d83e",
+      "cat": "职场经济",
+      "short": "汽车关税与供应链",
+      "text": "美国宣布对加拿大汽车及零部件征收高额关税，试图通过贸易壁垒重塑本土制造业。此举瞬间加剧了跨国供应链的压力，迫使车企在成本与本土化之间艰难权衡。当邻国间的深度经济融合遭遇保护主义的急刹车，自由贸易的边界究竟该划在哪里？",
+      "tension": "区域一体化 vs 贸易保护主义",
+      "angles": [
+        "从高度集成的汽车供应链剖析全球化成本",
+        "关税壁垒对区域经济伙伴关系的长期损伤"
+      ],
+      "source": "Financial Times",
+      "source_title": "Trump to hit Canadian cars with 35% tariff in escalation of trade war",
+      "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2027-01-01",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "c5da9617bb09",
+      "cat": "国际时代",
+      "short": "意大利政治走向",
+      "text": "在欧洲政治经历关键转折的节点，意大利右翼政权的连任之路充满不确定性。选民在既有的政治光谱与求变渴望之间反复摇摆，传统建制派与民粹力量的博弈进入白热化。这种内部政治版图的撕裂，对整个欧洲大陆的凝聚力意味着什么？",
+      "tension": "政治求变 vs 传统建制",
+      "angles": [
+        "欧洲右翼政党执政后的现实困境与妥协",
+        "单一国家政治摇摆对欧盟整体走向的影响"
+      ],
+      "source": "Monocle",
+      "source_title": "As European politics face a pivotal 2027, Italy’s future is still up for grabs",
+      "url": "https://monocle.com/affairs/politics/as-european-politics-face-a-pivotal-2027-italys-future-is-still-up-for-grabs/",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "68f82ceb5454",
+      "cat": "古今人文",
+      "short": "身份认同的法律游戏",
+      "text": "作者凭借一项十八世纪的古老条约，驾车跨越边境便在数周内合法获得了绿卡与特定族群身份。这种将历史文书作为当代身份筹码的操作，模糊了血缘、文化与法律认同的界限。当古老条约在现代官僚体系中兑现时，身份认同究竟源于文化归属还是规则钻营？",
+      "tension": "历史条约 vs 现代官僚",
+      "angles": [
+        "现代身份认同在法律条文前的荒诞与解构",
+        "历史契约在当代移民与族群归属中的合法性边界"
+      ],
+      "source": "The New Yorker · Culture",
+      "source_title": "How I Became Native American",
+      "url": "https://www.newyorker.com/culture/personal-history/how-i-became-native-american",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "a4a71b7ffbdc",
+      "cat": "科技AI",
+      "short": "AI模型的反向蒸馏",
+      "text": "科技公司利用竞争对手AI的输出结果来训练自家模型的“蒸馏”技术早已是行业潜规则，却因触碰服务条款而被公开封禁。效率至上的工程伦理与知识产权的契约精神在此短兵相接。在开源与闭源的极限拉扯中，技术迭代的速度是否足以凌驾于规则之上？",
+      "tension": "技术效率 vs 知识产权",
+      "angles": [
+        "人工智能训练中“知识窃取”与“学习”的界限",
+        "科技巨头间通过封禁规则争夺生态话语权"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "马斯克如何蒸馏Anthropic的人工智能并被“抓包”",
+      "url": "https://cn.nytimes.com/technology/20261231/ai-elon-musk-spacex-anthropic-openai/",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "5157c4cd901b",
+      "cat": "国际时代",
+      "short": "冷战记忆与时代宿命",
+      "text": "当下的全球政治经济格局，依然深深烙印着冷战时期的二元对立思维，仿佛一个难以摆脱的原生家庭。人们在试图拥抱多元合作的同时，总不自觉地退回阵营对抗的舒适区。这种历史宿命感究竟是客观规律，还是人类思维懒惰的借口？",
+      "tension": "历史宿命 vs 时代超越",
+      "angles": [
+        "冷战逻辑如何持续操控当代的经济决策",
+        "摆脱二元对立叙事的认知突围可能"
+      ],
+      "source": "FT中文网",
+      "source_title": "一位经济学家的年终总结：当冷战是这个时代的“原生家庭”",
+      "url": "https://www.ftchinese.com/story/1a4754fd-e085-48c4-bd4c-29194655f3d0",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "7b1586adfb06",
+      "cat": "职场经济",
+      "short": "十五年禁售令",
+      "text": "华盛顿通过长达十五年的立法禁令，将特定国家的电动汽车彻底挡在国门之外。这是一场意在重塑汽车产业竞争格局的豪赌，以行政权力人为切断技术与市场的自然交融。当国家安全成为重构全球产业链的万能钥匙，市场的优胜劣汰将去向何方？",
+      "tension": "国家安全 vs 市场效率",
+      "angles": [
+        "超长禁令对全球新能源汽车技术扩散的阻断",
+        "贸易壁垒下汽车产业本土供应链的抗压测试"
+      ],
+      "source": "BBC中文",
+      "source_title": "特朗普簽署法律禁止中國電動車進口美國15年",
+      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "55d8f2d36057",
+      "cat": "古今人文",
+      "short": "供应链的历史回响",
+      "text": "从蒙古帝国的战马、大英帝国的橡胶到苏联的工程援助，历史上大国试图通过垄断关键出口来对华施压的尝试从未间断。这些跨越时空的供应链博弈，记录了一个国家在外部封锁与技术断层中的生存法则。历史上的资源武器化，给今天的全球化留下了怎样的启示？",
+      "tension": "出口武器化 vs 供应链韧性",
+      "angles": [
+        "历史上关键物资封锁对大国工业化的倒逼",
+        "从古代战马到现代芯片的产业链控制权演变"
+      ],
+      "source": "FT Opinion",
+      "source_title": "What horses, rubber and engineers taught China about supply chains",
+      "url": "https://www.ft.com/content/83cc0cec-54c9-4a33-9252-f51cd641ca6d?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "8e70caf0a9cb",
+      "cat": "社会民生",
+      "short": "律所律师与情报漩涡",
+      "text": "一名顶尖跨国律所的律师被指控在情报机构授意下，利用职务之便与驻外外交官发展亲密关系以获取机密。专业精英的职业身份与地缘政治的隐秘博弈在此交织，撕开了高华职场光鲜外表下的另一面。当职业契约沦为情报渗透的工具，信任的底线该如何守住？",
+      "tension": "职业精英 vs 地缘谍战",
+      "angles": [
+        "全球化专业服务机构面临的合规与安全漏洞",
+        "私密情感在冷酷国家机器博弈中的异化与牺牲"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "间谍美人计？女律师被指在北京授意下接近美驻华外交官",
+      "url": "https://cn.nytimes.com/china/20261231/china-spying-wilmerhale-lawyer/",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "c620443ebc8d",
+      "cat": "国际时代",
+      "short": "军事打击与古巴变局",
+      "text": "美军对古巴目标的军事打击在部分流亡群体中引发了狂热庆祝，却也将该国未来的命运抛入更深的未知。武力干预带来的政权松动，究竟能催生期盼已久的自由，还是会开启另一轮动荡与外部控制的循环？历史的伤口能否靠外部强力来完成最终的治愈？",
+      "tension": "外部武力 vs 自主命运",
+      "angles": [
+        "流亡社群对军事干预的复杂心理与历史记忆",
+        "强权介入能否真正兑现战乱地区的民主承诺"
+      ],
+      "source": "Monocle",
+      "source_title": "US strikes in Cuba are sparking celebrations. But will they bring freedom – or another uncertain chapter?",
+      "url": "https://monocle.com/affairs/us-strikes-cuba-freedom-or-uncertainty/",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "dabff68122ca",
+      "cat": "古今人文",
+      "short": "侯导电影的迟到重映",
+      "text": "侯孝贤导演的经典作品在问世数十年后，才终于在北美主流院线获得正式上映的机会。这种迟到的文化认可，折射出经典影像在不同时空穿梭时的传播滞后与审美建构。当影像成为时代切片，时间的沉淀赋予了它怎样超越地域的穿透力？",
+      "tension": "经典沉淀 vs 传播时差",
+      "angles": [
+        "经典艺术电影在跨文化传播中的滞后性与长尾效应",
+        "从世纪末的失落感审视当代青年虚无主义的传承"
+      ],
+      "source": "The New Yorker · Culture",
+      "source_title": "Hou Hsiao-hsien’s “Goodbye South, Goodbye” Makes an Essential Return",
+      "url": "https://www.newyorker.com/culture/the-current-cinema/hou-hsiao-hsiens-goodbye-south-goodbye-makes-an-essential-return",
+      "lang": "en",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
     {
       "id": "96a1ad647023",
       "cat": "科技AI",
@@ -186,6 +366,42 @@
       "url": "https://www.ft.com/content/aa5e67e8-2f99-41c6-a0a2-dbecb10d1413?syn-25a6b1a6=1",
       "lang": "en",
       "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "c5327ca6b8ff",
+      "cat": "国际时代",
+      "short": "保守派的内部分裂",
+      "text": "一位坚定的“美国优先”保守派意见领袖公开站出来，反对白宫对古巴的军事干预。这种阵营内部的倒戈表明，传统的干涉主义与孤立主义在具体地缘事件前产生了剧烈排异反应。当绝对的政治效忠遭遇核心价值观的分歧，政治盟友该如何重新划定敌我？",
+      "tension": "政党效忠 vs 政治信仰",
+      "angles": [
+        "美国保守主义内部对对外用兵的路线分歧",
+        "意识形态标签失效时的独立思考与发声"
+      ],
+      "source": "The New Yorker · News",
+      "source_title": "A Former Defender of Donald Trump Can’t Defend the Strike on Cuba",
+      "url": "https://www.newyorker.com/news/q-and-a/a-former-defender-of-donald-trump-cant-defend-the-strike-on-cuba",
+      "lang": "en",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "10cfbc9c2a07",
+      "cat": "职场经济",
+      "short": "大国博弈下的税收困境",
+      "text": "即便是体量庞大的中国经济体，在推进深层税收改革时也面临着中央与地方财政自主权平衡的巨大阻力。税收不仅是筹集资金的工具，更是权力分配与地方问责制的关键纽带。当地方财政渴望自主却又畏惧问责时，财税体制改革的深水区该如何蹚过？",
+      "tension": "财政自主 vs 地方问责",
+      "angles": [
+        "财税体制改革对地方治理模式的深远重构",
+        "中央集权与地方经济活力之间的最优解"
+      ],
+      "source": "The Economist · Leaders",
+      "source_title": "Taxing is hard. Even in China",
+      "url": "https://www.economist.com/leaders/2026/12/30/taxing-is-hard-even-in-china",
+      "lang": "en",
+      "date": "2026-12-30",
       "rewritten": true,
       "match_verified": true
     },
