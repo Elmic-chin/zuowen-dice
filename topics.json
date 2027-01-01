@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T07:28:27+08:00",
+  "updated_at": "2027-01-02T07:28:04+08:00",
   "ai_rewritten": true,
   "provider": "gemini:gemini-3.5-flash-lite",
-  "total_feeds_ok": 10,
+  "total_feeds_ok": 11,
   "total_feeds": 12,
   "new_today": 12,
   "source_status": [
@@ -47,7 +47,7 @@
       "name": "The Economist · Leaders",
       "lang": "en",
       "ok": true,
-      "fresh": 4
+      "fresh": 3
     },
     {
       "name": "FT中文网",
@@ -65,13 +65,13 @@
       "name": "纽约时报中文网",
       "lang": "zh",
       "ok": true,
-      "fresh": 4
+      "fresh": 3
     },
     {
       "name": "虎嗅",
       "lang": "zh",
-      "ok": false,
-      "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>"
+      "ok": true,
+      "fresh": 4
     },
     {
       "name": "36氪",
@@ -81,6 +81,132 @@
     }
   ],
   "topics": [
+    {
+      "id": "b50caba2b582",
+      "cat": "国际时代",
+      "short": "德黑兰的爆炸声",
+      "text": "伴随美方对伊斯兰共和国采取军事行动的预期升温，德黑兰等多座伊朗城市接连传出爆炸声，国际油价应声而起。地缘政治冲突的阴云再次直接投射至全球大宗商品市场，战争风险与能源价格的强关联赤裸呈现。当远端决策引发实体经济的震荡时，普通人的生活成本与大国的安全博弈之间，究竟有着怎样的传导逻辑？",
+      "tension": "军事硝烟 vs 能源脉搏",
+      "angles": [
+        "探讨地缘政治危机如何瞬间重构日常经济生活",
+        "反思大国博弈中能源价格作为晴雨表的残酷性"
+      ],
+      "source": "Financial Times",
+      "source_title": "Explosions rock Tehran and other Iranian cities",
+      "url": "https://www.ft.com/content/35958543-a1cf-46c5-8b5b-dd7d15cee158?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2027-01-02",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "03443aaca983",
+      "cat": "职场经济",
+      "short": "算力美元的隐忧",
+      "text": "以数十亿美元GPU租赁合同与表外承诺为支撑的“算力美元”，正在成为美元霸权的新变种。随着出口管制许可窗口的倒计时，真正的系统性风险已从硬件本身转移至庞大的租约付款链条。当高科技资产的资本化狂潮与地缘政策高度绑定，私营巨头的信用承诺能否经受住国际政治变局的极端压力？",
+      "tension": "技术基建 vs 金融杠杆",
+      "angles": [
+        "剖析AI硬件资本化背后的金融衍生风险",
+        "探讨科技巨头表外负债如何嵌入国家级货币信用"
+      ],
+      "source": "虎嗅",
+      "source_title": "算力美元：美元霸权的新形态，私人信用的新风险",
+      "url": "https://www.huxiu.com/article/4919170.html?f=rss",
+      "lang": "zh",
+      "date": "2027-01-02",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "72ffd718b676",
+      "cat": "国际时代",
+      "short": "无人机的防御面具",
+      "text": "美国情报首脑公开古巴的无人机发展计划，承认其带有部分防御性质且缺乏高端组件，这令白宫为其军事打击辩护的压力陡增。在情报事实与政治叙事之间，先发制人的打击逻辑时常暴露出证据链的脆弱。当国家安全成为采取军事行动的万能通行证，公众如何核查情报机构是否在制造假想敌以满足政治诉求？",
+      "tension": "情报真相 vs 政治叙事",
+      "angles": [
+        "审视情报部门在决定战争与和平时的角色错位",
+        "探讨现代战争中“先发制人”逻辑的伦理与证据缺陷"
+      ],
+      "source": "Financial Times",
+      "source_title": "US spy chiefs outline Cuban drone programme as Trump pressed to justify strikes",
+      "url": "https://www.ft.com/content/7473531f-33d5-4d9e-a89d-22665fa9ad0d?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2027-01-02",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "6e49752248f2",
+      "cat": "职场经济",
+      "short": "代工巨头的造车路",
+      "text": "跨界造车六载后，老牌代工巨头带着从智能座舱到自动驾驶的中央计算平台密集亮相国际展会。从组装电子消费品转向极度复杂的软件定义汽车，传统制造经验在面对全新产业生态时遭遇了高昂试错成本。代工基因能否成功演化为整车主导权，当巨额资本投入与漫长投资回报周期相撞时，跨界者的边界究竟在哪里？",
+      "tension": "代工惯性 vs 生态重构",
+      "angles": [
+        "探讨传统电子代工巨头跨界智能车企的战略转型阵痛",
+        "分析软件定义汽车时代下硬件制造商的价值重估"
+      ],
+      "source": "虎嗅",
+      "source_title": "造车六年，富士康交了多少学费？",
+      "url": "https://www.huxiu.com/article/4919167.html?f=rss",
+      "lang": "zh",
+      "date": "2027-01-02",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "f558e5c7065a",
+      "cat": "古今人文",
+      "short": "咖啡与蔗糖的抉择",
+      "text": "十九世纪初的殖民普查显示，古巴曾拥有数千座繁盛的咖啡种植园，其数量远超当时的甘蔗糖厂。然而在随后的历史演进中，这个岛国却走向了单一农作物出口的路径，将精致的咖啡庄园淹没在大规模蔗糖经济的浪潮里。资源的禀赋、殖民者的需求与全球贸易的分工，究竟是如何无情地重塑一个国家长达数个世纪的命运肌理？",
+      "tension": "精致多元 vs 单一路径",
+      "angles": [
+        "从历史产业结构变迁看单一经济的脆弱性",
+        "探讨全球贸易分工如何剥夺一个地区的经济多样性"
+      ],
+      "source": "虎嗅",
+      "source_title": "古巴的咖啡产业，为什么输给了蔗糖？",
+      "url": "https://www.huxiu.com/article/4919164.html?f=rss",
+      "lang": "zh",
+      "date": "2027-01-02",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "9cc645f86878",
+      "cat": "国际时代",
+      "short": "势力范围的陷阱",
+      "text": "将全球强行划分为各自的势力范围并选择性忽视国际法，正成为美西方盟友面临的反噬风险。当大国以实力原则重塑外交准则，多边主义的基石遭遇前所未有的解构。这种退回到十九世纪式的地缘划分，究竟是在为国家安全筑牢防线，还是在系统性地瓦解维持世界和平的规则底线？",
+      "tension": "实力强权 vs 多边规则",
+      "angles": [
+        "分析门罗主义或势力范围划分在当代的复活与代价",
+        "探讨国际法在强权政治面前的脆弱性与不可替代性"
+      ],
+      "source": "FT Opinion",
+      "source_title": "Trump, Cuba and a recipe for global conflict",
+      "url": "https://www.ft.com/content/065c1514-0498-46a5-a3df-0e6c93dc016a?syn-25a6b1a6=1",
+      "lang": "en",
+      "date": "2027-01-01",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "10708927b367",
+      "cat": "社会民生",
+      "short": "终身禁烟的选择",
+      "text": "英国正式实施面向特定年龄层的终身禁烟令，任何年满十八岁的新一代将再无法合法购买烟草产品。公共卫生的强力干预以法律形式剥夺了未来公民选择某种生活习惯的权利，旨在通过代际切割根除烟草危害。为了集体健康而牺牲个体的成年人自主选择权，这种 paternalism（家长式管理）的边界究竟应划在哪里？",
+      "tension": "公共健康 vs 个人自由",
+      "angles": [
+        "讨论政府以健康之名限制个人消费选择的合法性边界",
+        "审视代际差异政策在执行中可能带来的公平性质疑"
+      ],
+      "source": "BBC中文",
+      "source_title": "英國18歲或以下終身禁煙令元旦日實施",
+      "url": "https://www.bbc.com/zhongwen/articles/crz99yw1n3weo/trad?at_medium=RSS&at_campaign=rss",
+      "lang": "zh",
+      "date": "2027-01-01",
+      "rewritten": true,
+      "match_verified": true
+    },
     {
       "id": "efd86905d83e",
       "cat": "职场经济",
@@ -96,6 +222,42 @@
       "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1",
       "lang": "en",
       "date": "2027-01-01",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "19bb4eac91db",
+      "cat": "职场经济",
+      "short": "芯片与饕餮之夜",
+      "text": "在华盛顿扩大对华芯片管制的假日季里，芯片巨头掌舵者在新加坡的晚宴上向环绕四周、手握中国资本的宾客举杯。地缘政治的高压不仅未能完全阻断商业联结，反而催生出更具隐蔽性与穿透力的跨国资本网络。当商业逐利的本能与国家安全防线在灰色地带短兵相接，跨国公司的掌门人究竟该扮演地缘执行者还是自由市场捍卫者？",
+      "tension": "商业扩张 vs 国家安全",
+      "angles": [
+        "解构跨国科技巨头在全球化裂变中的生存策略",
+        "分析高端芯片产业链如何穿透地缘政治管制围栏"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "一段婚外情的开始：黄仁勋、黄乐与中国获取芯片的渠道",
+      "url": "https://cn.nytimes.com/business/20261231/nvidia-jensen-huang-megaspeed-china-ai-chips/",
+      "lang": "zh",
+      "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "f7fe82a7c628",
+      "cat": "职场经济",
+      "short": "互联网医疗的医保局",
+      "text": "曾经依靠线上挂号切入市场的互联网医疗平台，如今深入地方医保付费腹地，将慢性病管理模式向一线城市拓展。在资本市场寻求破局的同时，如何将合规的医保资金转化为可持续的数字健康商业闭环，成为平台面临的终极考验。当互联网效率逻辑撞上地方财政与社保基金的绝对安全红线，两者的磨合将走向何方？",
+      "tension": "效率冲动 vs 社保安全",
+      "angles": [
+        "分析互联网医疗企业向慢病医保基金掘金的商业模式",
+        "审视数字健康平台在对接公共医疗保障时的合规风险"
+      ],
+      "source": "FT中文网",
+      "source_title": "微医再闯港股，医保生意试水广州",
+      "url": "https://www.ftchinese.com/story/3ba31ee1-38c4-44c7-bbc2-db7fba88e19a",
+      "lang": "zh",
+      "date": "2026-12-31",
       "rewritten": true,
       "match_verified": true
     },
@@ -366,6 +528,42 @@
       "url": "https://www.ft.com/content/aa5e67e8-2f99-41c6-a0a2-dbecb10d1413?syn-25a6b1a6=1",
       "lang": "en",
       "date": "2026-12-31",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "34735dc5134a",
+      "cat": "国际时代",
+      "short": "安理会的十字路口",
+      "text": "联合国安理会就美军对古巴的军事打击紧急召开会议，成员国对华盛顿行动的合法性提出严厉性质疑。面对超级大国的单边军事意志，全球最高安全机构的斡旋与制衡能力再次被推上风口浪尖。当集体安全机制频频遭遇现实政治的架空，国际组织究竟是促进和平的防线，还是大国背书的工具？",
+      "tension": "单边行动 vs 集体安全",
+      "angles": [
+        "评估联合国在应对军事冲突时的现实困境",
+        "探讨小国与大国在国际组织框架下的权力失衡"
+      ],
+      "source": "Monocle",
+      "source_title": "Washington’s Cuba strikes are a test of the UN’s ability to maintain international peace",
+      "url": "https://monocle.com/affairs/us-strikes-on-cuba-test-united-nations-ability-to-keep-peace/",
+      "lang": "en",
+      "date": "2026-12-30",
+      "rewritten": true,
+      "match_verified": true
+    },
+    {
+      "id": "c21b89e04afc",
+      "cat": "科技AI",
+      "short": "警惕AI切尔诺贝利",
+      "text": "某种类似于“AI切尔诺贝利”的技术灾难在概率上正变得具有惊悚的可信度，而各国政府在系统性防范上依然表现得危险地滞后。人工智能迭代的陡峭曲线正将人类社会推向未知的安全深水区，技术狂飙与监管审慎之间的裂痕不断扩大。当我们满怀期待地拥抱算法红利时，社会是否具备承受一次不可逆灾难的底线容错能力？",
+      "tension": "技术狂飙 vs 监管滞后",
+      "angles": [
+        "探讨如何为具有高风险自愈扩散特性的AI建立熔断机制",
+        "反思效率至上的科技开发哲学对社会安全的漠视"
+      ],
+      "source": "The Economist · Leaders",
+      "source_title": "An “AI Chernobyl” looks horrifyingly plausible",
+      "url": "https://www.economist.com/leaders/2026/12/30/an-ai-chernobyl-looks-horrifyingly-plausible",
+      "lang": "en",
+      "date": "2026-12-30",
       "rewritten": true,
       "match_verified": true
     },
@@ -658,6 +856,24 @@
       "lang": "zh",
       "date": "2026-12-30",
       "rewritten": false,
+      "match_verified": true
+    },
+    {
+      "id": "9dde92ed8301",
+      "cat": "国际时代",
+      "short": "冻结的军售与转向",
+      "text": "在冻结巨额对台军售并发表一系列突破数十年传统立场的言论后，大国领导人在地缘核心议题上的表态引发了剧烈震荡。历史形成的战略模糊正被交易式的直白表述所剥离，地区局势的不确定性陡然上升。当长期的外交基石被当作短期政治交易的筹码，区域内的小岛与民众究竟该如何面对大国意志的突然转向？",
+      "tension": "战略模糊 vs 交易政治",
+      "angles": [
+        "剖析美台关系中交易型外交对传统盟友体系的冲击",
+        "探讨地缘枢纽地区在超级大国博弈中的命运自主性"
+      ],
+      "source": "纽约时报中文网",
+      "source_title": "特朗普涉台言论暗示重大政策转变？",
+      "url": "https://cn.nytimes.com/usa/20261229/trump-taiwan-china/",
+      "lang": "zh",
+      "date": "2026-12-29",
+      "rewritten": true,
       "match_verified": true
     },
     {
